@@ -1,0 +1,40 @@
+# Update Timeline
+
+Release history, version numbers, and ongoing improvements for **Lazy GUI Builder**.
+
+---
+
+## Upcoming Update
+
+!!! note "Free vs. Pro Update Scope"
+    All **Major** updates (including additional UI frameworks) are exclusive to **Pro**—the **Free** edition supports `React_Luau` only. **Minor** and **Patch** updates will also be available in the **Free** edition where applicable.
+
+| Major | Minor | Patch |
+| :--- | :--- | :--- |
+| **Additional UI framework export support** | **Planned editor & workflow enhancements**<br>• Gradient child support on stroke modifier<br>• Support community-designed editor themes<sup>Pro</sup> | **Ongoing stability & bug fixes** |
+
+---
+
+<div class="update-timeline-grid" markdown>
+
+<div markdown>
+
+## Constant Update
+
+- **Stability Updates:** Ongoing bug fixes, edge-case hardening, studio performance optimizations, strict Luau typing refinements, and Roblox Engine compatibility maintenance across all releases.
+
+</div>
+
+<div markdown>
+
+## Version History
+
+*Latest updates appear at the top; older updates move to the bottom.*
+
+| Version | Date | What's Updated |
+| :--- | :--- | :--- |
+| **v1.0.0** | `YYYY-MM-DD` | Initial public release — visual drag-and-drop canvas, 10 `GuiObject` elements, 15 modifiers, `React_Luau` Active/Passive exports, lossless re-import, and Pro animations/VisualEffects/macros. |
+
+</div>
+
+</div>
