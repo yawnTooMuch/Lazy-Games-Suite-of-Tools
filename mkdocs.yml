@@ -1,25 +1,36 @@
 site_name: Lazy Games Suite of Tools
 site_description: Documentation for the Lazy Games Suite of Tools distribution.
+
 theme:
   name: material
-  logo: assets/images/LazyGamesIcon.png
-  favicon: assets/images/LazyGamesIcon.png
   palette:
     scheme: slate
     primary: dark yellow
     accent: cyan
+    toggle:
+      icon: material/brightness-7
+      name: Switch to light mode
   features:
-    - navigation.tabs 
-    - navigation.sections 
-    - search.suggest 
+    - navigation.tabs
+    - navigation.sections
+    - search.suggest
     - navigation.instant
     - content.code.copy
 
 # Enable special Markdown features
 markdown_extensions:
   - admonition
+  - attr_list
   - pymdownx.details
-  - pymdownx.superfences
+  - pymdownx.keys
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - tables
+  - toc:
+      permalink: true
   - pymdownx.highlight:
       anchor_linenums: true
       line_spans: __span
@@ -63,7 +74,7 @@ nav:
         - APIs: utilities/assignment/apis.md
         - Examples: utilities/assignment/examples.md
         - Best Practices: utilities/assignment/best_practices.md
-      - Reaper Framework:
+      - Reaper Library:
         - Overview: utilities/reaper/index.md
         - APIs: utilities/reaper/apis.md
         - Examples: utilities/reaper/examples.md
@@ -85,7 +96,13 @@ nav:
         - Best Practices: utilities/twin/best_practices.md
   - Plugins:
     - _:
-      - Coming Soon!: plugins/coming_soon.md
+      - Lazy GUI Builder:
+        - Overview: plugins/lazy_gui_builder/index.md
+        - User Workflows: plugins/lazy_gui_builder/workflows.md
+        - Reference: plugins/lazy_gui_builder/reference.md
+        - APIs: plugins/lazy_gui_builder/apis.md
+        - Examples: plugins/lazy_gui_builder/examples.md
+        - Best Practices: plugins/lazy_gui_builder/best_practices.md
 
 # Make sure this is completely flush to the left!
 extra_css:
