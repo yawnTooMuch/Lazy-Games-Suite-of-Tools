@@ -33,7 +33,7 @@ Release history, version numbers, and ongoing improvements for **Lazy GUI Builde
 
 | Version | Date | What's Updated |
 | :--- | :--- | :--- |
-| **v1.0.0** | `YYYY-MM-DD` | Initial public release — visual drag-and-drop canvas, 10 `GuiObject` elements, 15 modifiers, `React_Luau` Active/Passive exports, lossless re-import, and Pro animations/VisualEffects/macros. |
+| **v1.0.0** | `2026-12-08` | Initial public release — visual drag-and-drop canvas, 10 `GuiObject` elements, 15 modifiers, `React_Luau` Active/Passive exports, lossless re-import, and Pro animations/VisualEffects/macros. |
 
 </div>
 
