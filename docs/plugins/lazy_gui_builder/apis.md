@@ -64,7 +64,7 @@ Typed handle tree exported by both Active (`<ComponentName>_GUI`, with `Mount`, 
 | **[Unmount](#unmount)** | `void` | Removes the UI from the screen and cleans up its active runtime resources immediately. |
 | **[Visible](#visible)** | `boolean?` \| `void` | Reads or sets the logical visibility of the entire GUI and all of its descendants without unmounting. |
 | **[Render](#render)** | `E` | Dynamically mounts a [Passive component](reference.md#active-vs-passive-exports) inside the [root element](reference.md#root-vs-child-element) and returns its typed handle. |
-| **[Clear](#clear)** | `void` | Unmounts one or all dynamically rendered [Passive widgets](reference.md#active-vs-passive-exports) inside the [root element](reference.md#root-vs-child-element) and cascades cleanup to [nested child slots](reference.md#root-vs-child-element). |
+| **[Clear](#clear)** | `void` | Unmounts all matching instances of a [Passive component](reference.md#active-vs-passive-exports) (or all widgets if omitted) inside the [root element](reference.md#root-vs-child-element) and cascades cleanup to [nested child slots](reference.md#root-vs-child-element). |
 
 **Element Handle Family** — inspect and control any root or child element (`<_GUI>.<RootElement>` or `<_GUI>.<RootElement>.<ChildElement>`) directly via colon syntax.
 
@@ -73,7 +73,7 @@ Typed handle tree exported by both Active (`<ComponentName>_GUI`, with `Mount`, 
 | **[:GetElement](#getelement)** | `Instance?` | Retrieves the underlying live Roblox [Instance](https://create.roblox.com/docs/reference/engine/classes/Instance) for an element. |
 | **[:Visible](#handlevisible)** | `boolean?` \| `void` | Reads or sets the logical visibility of an element and all of its descendants without disturbing unrelated siblings. |
 | **[:Render](#handlerender)** | `E` | Dynamically mounts a Passive component inside an [element](https://create.roblox.com/docs/reference/engine/classes/GuiObject) and returns its typed handle. |
-| **[:Clear](#handleclear)** | `void` | Unmounts one or all dynamically rendered Passive widgets inside an element and cascades cleanup to nested child slots. |
+| **[:Clear](#handleclear)** | `void` | Unmounts all matching instances of a Passive component (or all widgets if omitted) inside an element and cascades cleanup to nested child slots. |
 
 **Imperative Accessor Family** — read and write element and modifier properties directly on live instances (or Frame-0 buffers) without triggering UI framework re-render overhead.
 
@@ -174,7 +174,7 @@ Reads or sets the logical visibility of the entire GUI and all of its descendant
 #### .Render
 
 ```luau
-<_GUI>.Render<E>(Component: PassiveComponent<E>, Visible: boolean?): E
+<_GUI>.Render<E>(Component: PassiveComponent<E>, Visible: boolean?, AllowDuplicate: boolean?): E
 ```
 
 Dynamically mounts a [Passive component](reference.md#active-vs-passive-exports) inside the [root element](reference.md#root-vs-child-element) and returns its typed handle.
@@ -185,6 +185,7 @@ Dynamically mounts a [Passive component](reference.md#active-vs-passive-exports)
 | :--- | :--- | :--- |
 | `Component` | `PassiveComponent<E>` | The `require()`d [`<ComponentName>_Component`](reference.md#active-vs-passive-exports) module function to render. |
 | `Visible` | `boolean?` | Optional. Defaults to `true`. Initial visibility of the rendered widget without entrance animation. |
+| `AllowDuplicate` | `boolean?` | Optional. Defaults to `false`. Pass `true` to mount multiple independent copies of the same Passive component in the root element instead of replacing the previous instance. |
 
 **Returns:**
 
@@ -192,11 +193,11 @@ Dynamically mounts a [Passive component](reference.md#active-vs-passive-exports)
 | :--- | :--- |
 | `E` | Strictly typed handle exposing child elements, `:Visible()`, `:Clear()`, `.Signal.*`, `.Property.*`, and `.Modifier.*`. |
 
-!!! warning "Replacing Identical Components"
-    Rendering the exact same Passive module function a second time in the same spot replaces the first instance and logs a warning in Studio.
+!!! warning "Replacing Identical Components (Default `AllowDuplicate = false`)"
+    With `AllowDuplicate` omitted or `false`, rendering the exact same Passive module function a second time in the same spot replaces the first instance and logs a warning in Studio. Pass `true` when spawning repeated items such as inventory cards or list rows.
 
 !!! info "Multi-Widget & Unmounted Behavior"
-    - Multiple distinct [Passive components](reference.md#active-vs-passive-exports) can occupy the same [root element](reference.md#root-vs-child-element) simultaneously.
+    - Multiple distinct [Passive components](reference.md#active-vs-passive-exports) (or duplicate copies when `AllowDuplicate == true`) can occupy the same [root element](reference.md#root-vs-child-element) simultaneously.
     - Calling `Render()` while the GUI is unmounted safely does nothing and returns an inert handle.
 
 ---
@@ -207,19 +208,19 @@ Dynamically mounts a [Passive component](reference.md#active-vs-passive-exports)
 <_GUI>.Clear(Component: PassiveComponent<any>?): ()
 ```
 
-Unmounts one or all dynamically rendered [Passive widgets](reference.md#active-vs-passive-exports) inside the [root element](reference.md#root-vs-child-element) and cascades cleanup to [nested child slots](reference.md#root-vs-child-element).
+Unmounts all matching instances (or all dynamically rendered [Passive widgets](reference.md#active-vs-passive-exports) if omitted) inside the [root element](reference.md#root-vs-child-element) and cascades cleanup to [nested child slots](reference.md#root-vs-child-element).
 
 **Parameters:**
 
 | Name | Type | Description |
 | :--- | :--- | :--- |
-| `Component` | `PassiveComponent<any>?` | Optional. Pass a specific component function to remove only that widget, or omit to clear all widgets in the [root element](reference.md#root-vs-child-element). |
+| `Component` | `PassiveComponent<any>?` | Optional. Pass a specific component function to remove all instances of that widget, or omit to clear all widgets in the [root element](reference.md#root-vs-child-element). |
 
 **Returns:** `void`
 
 !!! info "No Payload vs. Specific Component"
     - **No payload (`<_GUI>.Clear()`):** Unmounts **all** dynamically rendered [Passive widgets](reference.md#active-vs-passive-exports) inside the [root element](reference.md#root-vs-child-element), cascades cleanup to their nested [child widgets](reference.md#root-vs-child-element), [signals](reference.md#signal), and [animations](reference.md#animations-visualeffects-catalog-pro-only), and batches the update into a single re-render.
-    - **Specific component (`<_GUI>.Clear(Widget)`):** Unmounts **only** that matching [Passive widget](reference.md#active-vs-passive-exports) (and its [nested children](reference.md#root-vs-child-element)/resources), leaving all other widgets rendered in the [root element](reference.md#root-vs-child-element) untouched. If the component is not currently mounted there (or the UI is unmounted), it safely does nothing.
+    - **Specific component (`<_GUI>.Clear(Widget)`):** Unmounts **all** matching instances of that [Passive component](reference.md#active-vs-passive-exports) (and their [nested children](reference.md#root-vs-child-element)/resources), leaving all other widgets rendered in the [root element](reference.md#root-vs-child-element) untouched. To remove only one duplicate instance, call `WidgetHandle:Clear()` on the handle returned by `.Render(...)`. If the component is not currently mounted there (or the UI is unmounted), it safely does nothing.
 
 ---
 
@@ -287,8 +288,8 @@ Reads or sets the logical visibility of an [element](https://create.roblox.com/d
 #### :Render {#handlerender}
 
 ```luau
-<_GUI>.<RootElement>:Render<E>(Component: PassiveComponent<E>, Visible: boolean?, PreserveCanvasLayout: boolean?): E
-<_GUI>.<RootElement>.<ChildElement>:Render<E>(Component: PassiveComponent<E>, Visible: boolean?, PreserveCanvasLayout: boolean?): E
+<_GUI>.<RootElement>:Render<E>(Component: PassiveComponent<E>, Visible: boolean?, PreserveCanvasLayout: boolean?, AllowDuplicate: boolean?): E
+<_GUI>.<RootElement>.<ChildElement>:Render<E>(Component: PassiveComponent<E>, Visible: boolean?, PreserveCanvasLayout: boolean?, AllowDuplicate: boolean?): E
 ```
 
 Dynamically mounts a [Passive component](reference.md#active-vs-passive-exports) inside an [element](https://create.roblox.com/docs/reference/engine/classes/GuiObject) and returns its typed handle.
@@ -300,6 +301,7 @@ Dynamically mounts a [Passive component](reference.md#active-vs-passive-exports)
 | `Component` | `PassiveComponent<E>` | The `require()`d [`<ComponentName>_Component`](reference.md#active-vs-passive-exports) module function to render. |
 | `Visible` | `boolean?` | Optional. Defaults to `true`. Initial visibility of the rendered widget. |
 | `PreserveCanvasLayout` | `boolean?` | Optional. Defaults to `true`. Automatically maps full-screen canvas coordinates into the slot's local bounds. |
+| `AllowDuplicate` | `boolean?` | Optional. Defaults to `false`. Pass `true` to mount multiple independent copies of the same Passive component in this element instead of replacing the previous instance. |
 
 **Returns:**
 
@@ -313,7 +315,8 @@ Dynamically mounts a [Passive component](reference.md#active-vs-passive-exports)
 
 !!! info "Scope, Multi-Widget Slots & Unmounted Behavior"
     - Available on all `10` element types and supports nested [Passive-in-Passive rendering](reference.md#active-vs-passive-exports).
-    - Multiple distinct [Passive components](reference.md#active-vs-passive-exports) can occupy the same element slot simultaneously; rendering the exact same Passive module function a second time in the same spot replaces the first instance and logs a warning in Studio.
+    - Multiple distinct [Passive components](reference.md#active-vs-passive-exports) (or duplicate copies when `AllowDuplicate == true`) can occupy the same element slot simultaneously; with `AllowDuplicate` omitted or `false`, rendering the exact same Passive module function a second time in the same spot replaces the first instance and logs a warning in Studio.
+    - When spawning multiple duplicate cards inside a [`UIListLayout`](https://create.roblox.com/docs/reference/engine/classes/UIListLayout) or [`UIGridLayout`](https://create.roblox.com/docs/reference/engine/classes/UIGridLayout) container, pass `PreserveCanvasLayout = false` and set `Card.<Root>.Property.LayoutOrder:Set(Index)` (with [`SortOrder`](https://create.roblox.com/docs/reference/engine/classes/UILayout#SortOrder) set to `LayoutOrder`) so cards sort deterministically.
     - Calling `:Render()` while unmounted safely does nothing and returns an inert handle.
 
 ---
@@ -325,22 +328,22 @@ Dynamically mounts a [Passive component](reference.md#active-vs-passive-exports)
 <_GUI>.<RootElement>.<ChildElement>:Clear(Component: PassiveComponent<any>?): ()
 ```
 
-Unmounts one or all dynamically rendered [Passive widgets](reference.md#active-vs-passive-exports) inside an [element](https://create.roblox.com/docs/reference/engine/classes/GuiObject) and cascades cleanup to [nested child slots](reference.md#root-vs-child-element).
+Unmounts all matching instances (or all dynamically rendered [Passive widgets](reference.md#active-vs-passive-exports) if omitted) inside an [element](https://create.roblox.com/docs/reference/engine/classes/GuiObject) and cascades cleanup to [nested child slots](reference.md#root-vs-child-element).
 
 **Parameters:**
 
 | Name | Type | Description |
 | :--- | :--- | :--- |
-| `Component` | `PassiveComponent<any>?` | Optional. Specific widget function to unmount from this slot, or omit to clear all widgets in the slot. |
+| `Component` | `PassiveComponent<any>?` | Optional. Specific widget function to remove all matching instances of from this slot, or omit to clear all widgets in the slot. |
 
 **Returns:** `void`
 
 !!! info "No Payload vs. Specific Component"
     - **No payload ([`<Element>`](reference.md#root-vs-child-element)`:Clear()`):** Unmounts **all** dynamically rendered [Passive widgets](reference.md#active-vs-passive-exports) inside that element slot, cascades cleanup to their nested [child widgets](reference.md#root-vs-child-element), [signals](reference.md#signal), and [animations](reference.md#animations-visualeffects-catalog-pro-only), and batches the update into a single re-render.
-    - **Specific component ([`<Element>`](reference.md#root-vs-child-element)`:Clear(Widget)`):** Unmounts **only** that matching [Passive widget](reference.md#active-vs-passive-exports) (and its [nested children](reference.md#root-vs-child-element)/resources), leaving all other widgets rendered in that element slot untouched. If the component is not currently mounted in that slot (or the UI is unmounted), it safely does nothing.
+    - **Specific component ([`<Element>`](reference.md#root-vs-child-element)`:Clear(Widget)`):** Unmounts **all** matching instances of that [Passive component](reference.md#active-vs-passive-exports) (and their [nested children](reference.md#root-vs-child-element)/resources), leaving all other widgets rendered in that element slot untouched. If the component is not currently mounted in that slot (or the UI is unmounted), it safely does nothing.
 
 !!! tip "Clearing Directly from a Rendered Widget Handle"
-    Calling `Widget:Clear()` on the handle returned by `:Render(...)` clears that specific widget instance cleanly without needing to pass the component function again.
+    Calling `Widget:Clear()` on the handle returned by `:Render(...)` clears only that specific widget instance cleanly without removing sibling duplicate copies.
 
 ---
 
