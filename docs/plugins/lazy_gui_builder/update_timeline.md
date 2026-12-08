@@ -11,7 +11,7 @@ Release history, version numbers, and ongoing improvements for **Lazy GUI Builde
 
 | Major | Minor | Patch |
 | :--- | :--- | :--- |
-| **Additional UI framework export support** | **Planned editor & workflow enhancements**<br>• Gradient child support on stroke modifier<br>• `ViewportFrame` complete implementation capabilities (3D models, `WorldModel`, & `CurrentCamera` support)<br>• Support community-designed editor themes<sup>Pro</sup> | **Ongoing stability & bug fixes** |
+| **Additional UI framework export support** | **Planned editor & workflow enhancements**<br>• Gradient child support on stroke modifier<br>• `ViewportFrame` complete implementation capabilities (3D models, `WorldModel`, & `CurrentCamera` support)<br>• Support community-designed editor themes<sup>Pro</sup> | **Ongoing stability & bug fixes**<br>• Render()/Clear() Duplication |
 
 ---
 
