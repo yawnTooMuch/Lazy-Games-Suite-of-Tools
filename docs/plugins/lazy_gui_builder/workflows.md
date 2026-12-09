@@ -111,7 +111,7 @@ Expand **Macros**<sup>Pro</sup> in the inspector to apply lossless visual conver
 
 Expand **Modifiers** at the bottom of the inspector and pick from `+ Add Modifier` (click `X` on a card to remove it):
 
-- Only `UIStroke` and `UIShadow` support multiple instances per element (up to `5` each; an active VisualEffect Outline<sup>Pro</sup> consumes `1` slot of the `UIStroke` budget).
+- Only `UIStroke` and `UIShadow` support multiple instances per element (up to `5` each; an active VisualEffect Outline<sup>Pro</sup> consumes `1` slot of the `UIStroke` budget). Per Roblox's `UIStroke` rules, at most **one** `Contextual` (or `"Dual"`) stroke may exist per element across all `UIStroke` cards and any outline `VisualEffect`<sup>Pro</sup>—additional strokes automatically default to `Border` mode (use distinct `ZIndex` values `1–5` when stacking `Border` layers).
 - Layout modifiers (`UIListLayout`, `UIGridLayout`, `UIPageLayout`, `UITableLayout`) are mutually exclusive (`1` per element), and `UIFlexItem` pairs strictly with `UIListLayout`.
 - `UITextSizeConstraint` is restricted to text elements (`TextLabel`, `TextButton`, `TextBox`); `UICorner` and `UIPageLayout` cannot be added to `ScrollingFrame`; `UIGradient` cannot be added to `ScrollingFrame` or `TextBox`.
 

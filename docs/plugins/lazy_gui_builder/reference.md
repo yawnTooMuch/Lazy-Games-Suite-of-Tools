@@ -129,6 +129,12 @@ Native Roblox [`UIStroke`](https://create.roblox.com/docs/reference/engine/class
 - **At Runtime (Grouped `.Modifier` Access):** On export, `"Dual"` expands into two separate native Roblox instances (`UIStroke_<Index>_Border` + `UIStroke_<Index>_Contextual` or `UIShadow_<Index>_Shape` + `UIShadow_<Index>_Text`). In your game scripts, update and read both together through the grouped [`.Modifier`](#modifier) key (`UIStroke_<Index>` / `UIShadow_<Index>` — `:Set()` syncs both instances while `:Get()` reads the primary `_Border` / `_Shape` instance; `UIShadowGradient_<Index>` targets the primary `_Shape` shadow's child `Gradient` instance). Use `.Modifier.*.Property:Get()` / `:Set()` rather than mutating instances directly via [`Handle:GetElement()`](apis.md#getelement), which is intended for instance checks rather than property mutations.
 - **Element Scope:** `"Dual"` is available only on text-capable elements (`TextLabel`, `TextButton`, `TextBox`). Non-text elements omit `"Dual"` for `UIStroke` and lock `UIShadow.Mode` to `"Shape"`.
 
+!! warning "Validation Rule: One `Contextual` Stroke Per Element"
+    Per Roblox's `UIStroke` engine limit, a single UI element can stack up to `5` `Border` strokes (assign distinct `ZIndex` values `1–5` so draw order is deterministic), but can only render **one `Contextual` text outline** at a time—and enabling `"Dual"` uses that single `Contextual` slot as well.  
+    - **Automatic `Border` Defaulting:** If an existing `UIStroke` modifier or active outline `VisualEffect`<sup>Pro</sup> already uses `Contextual` or `Dual`, adding another `UIStroke` modifier (or re-enabling an outline `VisualEffect`<sup>Pro</sup>) automatically defaults the new stroke's mode to `Border`.  
+    - **Conflicting Switches Blocked:** Manually changing a second `UIStroke` card (`ApplyStrokeMode`) or `VisualEffectStrokeApplyMode`<sup>Pro</sup> to `Contextual` or `Dual` while another stroke owns it is rejected with an editor notification.  
+    - **Multiple Text Outlines Workaround:** To layer two separate `Contextual` text outlines simultaneously, place a duplicate child or sibling `TextLabel` stacked over the same bounds with one `Contextual` stroke on each element.
+
 ### `ElementType`<sup>Pro</sup> {#element-type}
 
 `ElementType` is an editor property under **Identity** that lets you convert an element between any of the `10` supported [`GuiObject`](https://create.roblox.com/docs/reference/engine/classes/GuiObject) primitives in place without deleting or re-parenting it:
