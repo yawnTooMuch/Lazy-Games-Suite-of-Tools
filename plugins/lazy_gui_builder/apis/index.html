@@ -1,0 +1,4306 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentation for the Lazy Games Suite of Tools distribution.">
+      
+      
+      
+      
+        <link rel="prev" href="../reference/">
+      
+      
+        <link rel="next" href="../examples/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/LazyGamesIcon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>APIs - Lazy Games Suite of Tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="dark-yellow" data-md-color-accent="cyan">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#exported-module-api-reference" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="Lazy Games Suite of Tools" class="md-header__button md-logo" aria-label="Lazy Games Suite of Tools" data-md-component="logo">
+      
+  <img src="../../../assets/images/LazyGamesIcon.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Lazy Games Suite of Tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              APIs
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../systems/diary/" class="md-tabs__link">
+          
+  
+  
+  Systems
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../utilities/assignment/" class="md-tabs__link">
+          
+  
+  
+  Utilities
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      
+  
+  
+  
+    
+  
+  
+    
+    
+      
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+  Plugins
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Lazy Games Suite of Tools" class="md-nav__button md-logo" aria-label="Lazy Games Suite of Tools" data-md-component="logo">
+      
+  <img src="../../../assets/images/LazyGamesIcon.png" alt="logo">
+
+    </a>
+    Lazy Games Suite of Tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Systems
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Systems
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_1" id="__nav_2_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    _
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    _
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_1_1" id="__nav_2_1_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Diary Framework
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_1_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Diary Framework
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../systems/diary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../systems/diary/apis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    APIs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../systems/diary/examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../systems/diary/best_practices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Best Practices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_1_2" id="__nav_2_1_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bytewave Framework
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_1_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Bytewave Framework
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../systems/bytewave/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../systems/bytewave/apis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    APIs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../systems/bytewave/examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../systems/bytewave/best_practices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Best Practices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_1_3" id="__nav_2_1_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Navigator Framework
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_1_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Navigator Framework
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../systems/navigator/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../systems/navigator/apis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    APIs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../systems/navigator/examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../systems/navigator/best_practices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Best Practices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_1_4" id="__nav_2_1_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FlowMotion Framework
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_1_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    FlowMotion Framework
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../systems/flowmotion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../systems/flowmotion/apis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    APIs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../systems/flowmotion/examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../systems/flowmotion/best_practices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Best Practices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_1_5" id="__nav_2_1_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Soundora Framework
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_1_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Soundora Framework
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../systems/soundora/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../systems/soundora/apis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    APIs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../systems/soundora/examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../systems/soundora/best_practices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Best Practices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Utilities
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Utilities
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    _
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    _
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1_1" id="__nav_3_1_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assignment Library
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_1_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Assignment Library
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../utilities/assignment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../utilities/assignment/apis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    APIs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../utilities/assignment/examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../utilities/assignment/best_practices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Best Practices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1_2" id="__nav_3_1_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reaper Library
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_1_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reaper Library
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../utilities/reaper/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../utilities/reaper/apis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    APIs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../utilities/reaper/examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../utilities/reaper/best_practices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Best Practices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1_3" id="__nav_3_1_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Relay Library
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_1_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Relay Library
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../utilities/relay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../utilities/relay/apis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    APIs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../utilities/relay/examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../utilities/relay/best_practices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Best Practices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1_4" id="__nav_3_1_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stamp Library
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_1_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Stamp Library
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../utilities/stamp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../utilities/stamp/apis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    APIs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../utilities/stamp/examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../utilities/stamp/best_practices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Best Practices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1_5" id="__nav_3_1_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Twin Framework
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_1_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Twin Framework
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../utilities/twin/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../utilities/twin/apis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    APIs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../utilities/twin/examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../utilities/twin/best_practices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Best Practices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plugins
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Plugins
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_1" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4_1" id="__nav_4_1_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    _
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    _
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_1_1" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4_1_1" id="__nav_4_1_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lazy GUI Builder
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_1_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_1_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Lazy GUI Builder
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    APIs
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    APIs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Types
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Types">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#componentname_connection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        &lt;ComponentName&gt;_Connection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#componentname_elements-componentname_gui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        &lt;ComponentName&gt;_Elements / &lt;ComponentName&gt;_GUI
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#api-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#root-lifecycle-api-_guiapi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Root Lifecycle API (_GUI.&lt;API&gt;)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Root Lifecycle API (_GUI.&lt;API&gt;)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mount" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        .Mount
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unmount" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        .Unmount
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#visible" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        .Visible
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#render" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        .Render
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#clear" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        .Clear
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#element-handle-api-_guirootelement-_guirootelementchildelement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Element Handle API (&lt;_GUI&gt;.&lt;RootElement&gt; &amp; &lt;_GUI&gt;.&lt;RootElement&gt;.&lt;ChildElement&gt;)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Element Handle API (&lt;_GUI&gt;.&lt;RootElement&gt; &amp; &lt;_GUI&gt;.&lt;RootElement&gt;.&lt;ChildElement&gt;)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#getelement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        :GetElement
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#handlevisible" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        :Visible
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#handlerender" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        :Render
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#handleclear" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        :Clear
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#imperative-property-modifier-accessors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Imperative Property &amp; Modifier Accessors
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Imperative Property &amp; Modifier Accessors">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#propertyget" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        .Property.&lt;(PropertyName)&gt;:Get
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#propertyset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        .Property.&lt;(PropertyName)&gt;:Set
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modifierget" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        .Modifier.&lt;(ModifierName)&gt;.Property.&lt;(PropertyName)&gt;:Get
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modifierset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        .Modifier.&lt;(ModifierName)&gt;.Property.&lt;(PropertyName)&gt;:Set
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#event-signal-api-_guirootelementsignalevent-_guirootelementchildelementsignalevent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Event Signal API (&lt;_GUI&gt;.&lt;RootElement&gt;.Signal.&lt;Event&gt; &amp; &lt;_GUI&gt;.&lt;RootElement&gt;.&lt;ChildElement&gt;.Signal.&lt;Event&gt;)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Event Signal API (&lt;_GUI&gt;.&lt;RootElement&gt;.Signal.&lt;Event&gt; &amp; &lt;_GUI&gt;.&lt;RootElement&gt;.&lt;ChildElement&gt;.Signal.&lt;Event&gt;)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#signalconnect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        .Signal.&lt;(Event)&gt;:Connect
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#signalonce" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        .Signal.&lt;(Event)&gt;:Once
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../best_practices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Best Practices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../update_timeline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Update Timeline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Types
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Types">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#componentname_connection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        &lt;ComponentName&gt;_Connection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#componentname_elements-componentname_gui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        &lt;ComponentName&gt;_Elements / &lt;ComponentName&gt;_GUI
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#api-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#root-lifecycle-api-_guiapi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Root Lifecycle API (_GUI.&lt;API&gt;)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Root Lifecycle API (_GUI.&lt;API&gt;)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mount" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        .Mount
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unmount" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        .Unmount
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#visible" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        .Visible
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#render" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        .Render
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#clear" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        .Clear
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#element-handle-api-_guirootelement-_guirootelementchildelement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Element Handle API (&lt;_GUI&gt;.&lt;RootElement&gt; &amp; &lt;_GUI&gt;.&lt;RootElement&gt;.&lt;ChildElement&gt;)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Element Handle API (&lt;_GUI&gt;.&lt;RootElement&gt; &amp; &lt;_GUI&gt;.&lt;RootElement&gt;.&lt;ChildElement&gt;)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#getelement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        :GetElement
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#handlevisible" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        :Visible
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#handlerender" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        :Render
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#handleclear" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        :Clear
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#imperative-property-modifier-accessors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Imperative Property &amp; Modifier Accessors
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Imperative Property &amp; Modifier Accessors">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#propertyget" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        .Property.&lt;(PropertyName)&gt;:Get
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#propertyset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        .Property.&lt;(PropertyName)&gt;:Set
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modifierget" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        .Modifier.&lt;(ModifierName)&gt;.Property.&lt;(PropertyName)&gt;:Get
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modifierset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        .Modifier.&lt;(ModifierName)&gt;.Property.&lt;(PropertyName)&gt;:Set
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#event-signal-api-_guirootelementsignalevent-_guirootelementchildelementsignalevent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Event Signal API (&lt;_GUI&gt;.&lt;RootElement&gt;.Signal.&lt;Event&gt; &amp; &lt;_GUI&gt;.&lt;RootElement&gt;.&lt;ChildElement&gt;.Signal.&lt;Event&gt;)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Event Signal API (&lt;_GUI&gt;.&lt;RootElement&gt;.Signal.&lt;Event&gt; &amp; &lt;_GUI&gt;.&lt;RootElement&gt;.&lt;ChildElement&gt;.Signal.&lt;Event&gt;)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#signalconnect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        .Signal.&lt;(Event)&gt;:Connect
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#signalonce" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        .Signal.&lt;(Event)&gt;:Once
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="exported-module-api-reference">Exported Module API Reference<a class="headerlink" href="#exported-module-api-reference" title="Permanent link">&para;</a></h1>
+<p>Public Luau API reference for exported UI modules (<code>&lt;ComponentName&gt;_GUI</code> Active Standalone hosts and <code>&lt;ComponentName&gt;_Component</code> Passive widgets).</p>
+<div class="admonition note">
+<p class="admonition-title">Client Replication Setup</p>
+<p>Generated modules land initially inside <a href="https://create.roblox.com/docs/reference/engine/classes/ServerStorage">ServerStorage</a>, which does not replicate to clients. Move <a href="../reference/#active-vs-passive-exports"><code>&lt;ComponentName&gt;_GUI</code></a> and <a href="../reference/#active-vs-passive-exports"><code>&lt;ComponentName&gt;_Component</code></a> into <a href="https://create.roblox.com/docs/reference/engine/classes/ReplicatedStorage"><code>ReplicatedStorage</code></a> (or <a href="https://create.roblox.com/docs/reference/engine/classes/StarterPlayerScripts"><code>StarterPlayerScripts</code></a>), keep <a href="../#external-dependencies"><code>StarterPlayerScripts/Lazy_GUI_Builder_Dependencies</code></a> intact, and require the generated UI module from a <a href="https://create.roblox.com/docs/reference/engine/classes/LocalScript">LocalScript</a>.</p>
+</div>
+<hr />
+<h2 id="types">Types<a class="headerlink" href="#types" title="Permanent link">&para;</a></h2>
+<h3 id="componentname_connection"><code>&lt;ComponentName&gt;_Connection</code><a class="headerlink" href="#componentname_connection" title="Permanent link">&para;</a></h3>
+<div class="language-luau highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kr">export</span><span class="w"> </span><span class="nv">type</span><span class="w"> </span><span class="o">&lt;</span><span class="nv">ModuleName</span><span class="o">&gt;</span><span class="nv">_Connection</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="nv">Disconnect</span><span class="p">:</span><span class="w"> </span><span class="p">(</span><span class="nc">self</span><span class="p">:</span><span class="w"> </span><span class="p">&lt;</span><span class="nc">ModuleName</span><span class="p">&gt;</span><span class="nc">_Connection</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="p">(),</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="p">}</span>
+</span></code></pre></div>
+<p>Handle returned by <code>.Signal.&lt;Event&gt;:Connect(...)</code> and <code>.Signal.&lt;Event&gt;:Once(...)</code>.</p>
+<h3 id="componentname_elements-componentname_gui"><code>&lt;ComponentName&gt;_Elements</code> / <code>&lt;ComponentName&gt;_GUI</code><a class="headerlink" href="#componentname_elements-componentname_gui" title="Permanent link">&para;</a></h3>
+<div class="language-luau highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kr">export</span><span class="w"> </span><span class="nv">type</span><span class="w"> </span><span class="o">&lt;</span><span class="nv">ComponentName</span><span class="o">&gt;</span><span class="nv">_Elements</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="nv">Visible</span><span class="p">:</span><span class="w"> </span><span class="p">((</span><span class="nc">self</span><span class="p">:</span><span class="w"> </span><span class="p">&lt;</span><span class="nc">ComponentName</span><span class="p">&gt;</span><span class="nc">_Elements</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">boolean</span><span class="err">?</span><span class="p">)</span><span class="w"> </span><span class="p">&amp;</span><span class="w"> </span><span class="p">((</span><span class="nc">self</span><span class="p">:</span><span class="w"> </span><span class="p">&lt;</span><span class="nc">ComponentName</span><span class="p">&gt;</span><span class="nc">_Elements</span><span class="p">,</span><span class="w"> </span><span class="nc">IsVisible</span><span class="p">:</span><span class="w"> </span><span class="nc">boolean</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="p">()),</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="nv">Clear</span><span class="p">:</span><span class="w"> </span><span class="p">(</span><span class="nc">self</span><span class="p">:</span><span class="w"> </span><span class="p">&lt;</span><span class="nc">ComponentName</span><span class="p">&gt;</span><span class="nc">_Elements</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="p">(),</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span><span class="o">&lt;</span><span class="nv">RootElement</span><span class="o">&gt;</span><span class="p">:</span><span class="w"> </span><span class="p">&lt;</span><span class="nc">RootHandleType</span><span class="p">&gt;,</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="p">}</span>
+</span></code></pre></div>
+<p>Typed handle tree exported by both Active (<code>&lt;ComponentName&gt;_GUI</code>, with <code>Mount</code>, <code>Unmount</code>, <code>Visible</code>, <code>Render</code>, <code>Clear</code>, and <code>&lt;RootElement&gt;</code>) and Passive (<code>&lt;ComponentName&gt;_Component</code>, as <code>&lt;ComponentName&gt;_Elements</code>, inferred automatically when passed into <code>_GUI.Render(...)</code> or <code>Handle:Render(...)</code>).</p>
+<div class="admonition info">
+<p class="admonition-title">Generated Handle, PropertySet, ModifierSet &amp; Signal Types</p>
+<p><code>&lt;RootHandleType&gt;</code> (and every nested child handle) expands to an exported <code>&lt;ElementName&gt;_Element</code> type containing <code>GetElement</code>, <code>Visible</code>, <code>Render</code>, <code>Clear</code>, <code>Signal</code>, <code>Property</code>, optional <code>Modifier</code>, and nested child handles:</p>
+<ul>
+<li><strong><code>.Property</code></strong> → <code>&lt;ElementName&gt;_Element_PropertySet</code> (<code>Get</code> / <code>Set</code> accessors for writable properties, <code>Get</code>-only for read-only properties).</li>
+<li><strong><code>.Modifier</code></strong> <em>(emitted only when the element has modifiers or VisualEffects)</em> → <code>&lt;ElementName&gt;_Element_ModifierSet</code> (maps each modifier or VisualEffect channel to <code>{ Property: &lt;ElementName&gt;_Element_&lt;ModifierKey&gt;_PropertySet }</code>).</li>
+<li><strong><code>.Signal</code></strong> → <code>&lt;ModuleName&gt;_BaseSignals</code>, <code>&lt;ModuleName&gt;_ButtonSignals</code>, or <code>&lt;ModuleName&gt;_TextBoxSignals</code> depending on the element class.</li>
+</ul>
+<p><em>(Duplicate element names within the same exported module receive a numeric suffix such as <code>_2</code> to keep type names unique.)</em></p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Framework-Specific Typing Notes</p>
+<ul>
+<li><strong><code>React_Luau</code> (Weakly Typed Return <code>any</code>):</strong> Element trees returned by functional components evaluate to <code>any</code>. While you can embed them directly via <code>React.createElement(...)</code> using <code>&lt;ComponentName&gt;Props</code>, you will not receive typed element handles; prefer passing the component into <code>_GUI.Render(...)</code> or <code>Handle:Render(...)</code> so your child handles, signals, and properties stay strictly typed.</li>
+</ul>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Framework-Specific Exported Types</p>
+<ul>
+<li>
+<p><strong><code>React_Luau</code> (<code>&lt;ComponentName&gt;Props</code>):</strong> Props table exported by <code>&lt;ComponentName&gt;_Component</code> when rendering it directly inside a <code>React_Luau</code> UI tree via <code>React.createElement(...)</code> (internal runtime wiring fields omitted):</p>
+<div class="language-luau highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kr">export</span><span class="w"> </span><span class="nv">type</span><span class="w"> </span><span class="o">&lt;</span><span class="nv">ComponentName</span><span class="o">&gt;</span><span class="nv">Props</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="nv">Visible</span><span class="p">:</span><span class="w"> </span><span class="nc">boolean</span><span class="err">?</span><span class="p">,</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="p">}</span>
+</span></code></pre></div>
+</li>
+</ul>
+</div>
+<hr />
+<h2 id="api-summary">API Summary<a class="headerlink" href="#api-summary" title="Permanent link">&para;</a></h2>
+<p><strong>Root Lifecycle Family</strong> — manage the top-level UI lifecycle, root visibility, and root-level widget rendering via dot syntax on <code>&lt;_GUI&gt;</code>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Name</th>
+<th style="text-align: left;">Returns</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong><a href="#mount">Mount</a></strong></td>
+<td style="text-align: left;"><code>void</code></td>
+<td style="text-align: left;">Builds the generated UI and displays it on the screen.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><a href="#unmount">Unmount</a></strong></td>
+<td style="text-align: left;"><code>void</code></td>
+<td style="text-align: left;">Removes the UI from the screen and cleans up its active runtime resources immediately.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><a href="#visible">Visible</a></strong></td>
+<td style="text-align: left;"><code>boolean?</code> | <code>void</code></td>
+<td style="text-align: left;">Reads or sets the logical visibility of the entire GUI and all of its descendants without unmounting.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><a href="#render">Render</a></strong></td>
+<td style="text-align: left;"><code>E</code></td>
+<td style="text-align: left;">Dynamically mounts a <a href="../reference/#active-vs-passive-exports">Passive component</a> inside the <a href="../reference/#root-vs-child-element">root element</a> and returns its typed handle.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><a href="#clear">Clear</a></strong></td>
+<td style="text-align: left;"><code>void</code></td>
+<td style="text-align: left;">Unmounts all matching instances of a <a href="../reference/#active-vs-passive-exports">Passive component</a> (or all widgets if omitted) inside the <a href="../reference/#root-vs-child-element">root element</a> and cascades cleanup to <a href="../reference/#root-vs-child-element">nested child slots</a>.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Element Handle Family</strong> — inspect and control any root or child element (<code>&lt;_GUI&gt;.&lt;RootElement&gt;</code> or <code>&lt;_GUI&gt;.&lt;RootElement&gt;.&lt;ChildElement&gt;</code>) directly via colon syntax.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Name</th>
+<th style="text-align: left;">Returns</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong><a href="#getelement">:GetElement</a></strong></td>
+<td style="text-align: left;"><code>Instance?</code></td>
+<td style="text-align: left;">Retrieves the underlying live Roblox <a href="https://create.roblox.com/docs/reference/engine/classes/Instance">Instance</a> for an element.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><a href="#handlevisible">:Visible</a></strong></td>
+<td style="text-align: left;"><code>boolean?</code> | <code>void</code></td>
+<td style="text-align: left;">Reads or sets the logical visibility of an element and all of its descendants without disturbing unrelated siblings.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><a href="#handlerender">:Render</a></strong></td>
+<td style="text-align: left;"><code>E</code></td>
+<td style="text-align: left;">Dynamically mounts a Passive component inside an <a href="https://create.roblox.com/docs/reference/engine/classes/GuiObject">element</a> and returns its typed handle.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><a href="#handleclear">:Clear</a></strong></td>
+<td style="text-align: left;"><code>void</code></td>
+<td style="text-align: left;">Unmounts all matching instances of a Passive component (or all widgets if omitted) inside an element and cascades cleanup to nested child slots.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Imperative Accessor Family</strong> — read and write element and modifier properties directly on live instances (or Frame-0 buffers) without triggering UI framework re-render overhead.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Name</th>
+<th style="text-align: left;">Returns</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong><a href="#propertyget">.Property.&lt;(PropertyName)&gt;:Get</a></strong></td>
+<td style="text-align: left;"><code>T</code></td>
+<td style="text-align: left;">Reads a property's value on an element in constant time.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><a href="#propertyset">.Property.&lt;(PropertyName)&gt;:Set</a></strong></td>
+<td style="text-align: left;"><code>void</code></td>
+<td style="text-align: left;">Writes a new value directly to a <a href="../reference/#runtime-property-mutability-catalog">writable element property</a>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><a href="#modifierget">.Modifier.&lt;(ModifierName)&gt;.Property.&lt;(PropertyName)&gt;:Get</a></strong></td>
+<td style="text-align: left;"><code>T</code></td>
+<td style="text-align: left;">Reads a property on an attached modifier or active VisualEffect channel.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><a href="#modifierset">.Modifier.&lt;(ModifierName)&gt;.Property.&lt;(PropertyName)&gt;:Set</a></strong></td>
+<td style="text-align: left;"><code>void</code></td>
+<td style="text-align: left;">Writes a <a href="../reference/#runtime-property-mutability-catalog">runtime-mutable property</a> on an attached modifier or active VisualEffect channel.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Event Signal Family</strong> — subscribe to isolated callback listeners directly on <code>&lt;Element&gt;.Signal.&lt;Event&gt;</code>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Name</th>
+<th style="text-align: left;">Returns</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong><a href="#signalconnect">.Signal.&lt;(Event)&gt;:Connect</a></strong></td>
+<td style="text-align: left;"><code>Connection</code></td>
+<td style="text-align: left;">Connects a persistent listener to an element UI event.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><a href="#signalonce">.Signal.&lt;(Event)&gt;:Once</a></strong></td>
+<td style="text-align: left;"><code>Connection</code></td>
+<td style="text-align: left;">Connects a one-shot listener that disconnects automatically before firing once.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="root-lifecycle-api-_guiapi">Root Lifecycle API (<code>_GUI.&lt;API&gt;</code>)<a class="headerlink" href="#root-lifecycle-api-_guiapi" title="Permanent link">&para;</a></h2>
+<h4 id="mount">.Mount<a class="headerlink" href="#mount" title="Permanent link">&para;</a></h4>
+<div class="language-luau highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="o">&lt;</span><span class="nv">_GUI</span><span class="o">&gt;</span><span class="p">.</span><span class="nv">Mount</span><span class="p">(</span><span class="nv">Visible</span><span class="p">:</span><span class="w"> </span><span class="nc">boolean</span><span class="err">?</span><span class="p">):</span><span class="w"> </span><span class="p">()</span>
+</span></code></pre></div>
+<p>Builds the generated UI and displays it on the screen. If <code>Visible</code> is <code>false</code>, the UI mounts hidden and pauses idle loops until <code>Visible(true)</code> is called.</p>
+<p><strong>Parameters:</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Name</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>Visible</code></td>
+<td style="text-align: left;"><code>boolean?</code></td>
+<td style="text-align: left;">Optional. Defaults to <code>true</code>. Controls initial visibility without triggering <a href="../reference/#animations-visualeffects-catalog-pro-only"><code>VisibilityIn</code></a> animations.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns:</strong> <code>void</code></p>
+<div class="admonition info">
+<p class="admonition-title">No Entrance Animation on Mount</p>
+<p><code>Mount</code> never triggers <a href="../reference/#animations-visualeffects-catalog-pro-only"><code>VisibilityIn</code></a> transitions or <a href="../reference/#signal"><code>OnVisibilityIn</code></a> signals. Call <code>Mount(false)</code> followed by <code>Visible(true)</code> when you want an entrance animation on spawn.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Repeated Mount Calls</p>
+<p>Repeated calls to <code>Mount()</code> while the UI is already mounted safely do nothing.</p>
+</div>
+<hr />
+<h4 id="unmount">.Unmount<a class="headerlink" href="#unmount" title="Permanent link">&para;</a></h4>
+<div class="language-luau highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="o">&lt;</span><span class="nv">_GUI</span><span class="o">&gt;</span><span class="p">.</span><span class="nv">Unmount</span><span class="p">():</span><span class="w"> </span><span class="p">()</span>
+</span></code></pre></div>
+<p>Removes the UI from the screen and cleans up its active runtime resources immediately.</p>
+<p><strong>Parameters:</strong> <code>void</code></p>
+<p><strong>Returns:</strong> <code>void</code></p>
+<div class="admonition warning">
+<p class="admonition-title">Side Effect</p>
+<p>Tears down immediately without waiting for <code>VisibilityOut</code> animations to finish. To animate out before destroying, call <code>Unmount()</code> inside <code>.Signal.OnVisibilityOut:Once("End", ...)</code>.</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Teardown &amp; Cleanup</p>
+<p>Fires <code>.Signal.OnUnmount</code> while element instances are still valid, clears dynamically rendered Passive widgets, and cleans up animations scoped strictly to this GUI.</p>
+</div>
+<hr />
+<h4 id="visible">.Visible<a class="headerlink" href="#visible" title="Permanent link">&para;</a></h4>
+<div class="language-luau highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="o">&lt;</span><span class="nv">_GUI</span><span class="o">&gt;</span><span class="p">.</span><span class="nv">Visible</span><span class="p">(</span><span class="nv">IsVisible</span><span class="p">:</span><span class="w"> </span><span class="nc">boolean</span><span class="err">?</span><span class="p">):</span><span class="w"> </span><span class="nc">boolean</span><span class="err">?</span>
+</span></code></pre></div>
+<p>Reads or sets the logical visibility of the entire GUI and all of its descendants without unmounting.</p>
+<p><strong>Parameters:</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Name</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>IsVisible</code></td>
+<td style="text-align: left;"><code>boolean?</code></td>
+<td style="text-align: left;">Optional. Omit to read visibility, or pass <code>true</code> / <code>false</code> to show or hide the GUI.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns:</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>boolean?</code></td>
+<td style="text-align: left;">Current visibility when reading (<code>nil</code> if unmounted), or <code>void</code> when setting.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition info">
+<p class="admonition-title">Read vs. Write Modes</p>
+<ul>
+<li><strong>No arguments (<code>.Visible()</code>):</strong> Returns the current logical visibility (<code>nil</code> when unmounted, the queued Frame-0 target before commit, or <code>false</code> immediately while exiting).</li>
+<li><strong>Boolean argument (<code>.Visible(IsVisible)</code>):</strong> Cascades visibility across the full descendant hierarchy, playing configured <a href="../reference/#animations-visualeffects-catalog-pro-only"><code>VisibilityIn</code></a> / <a href="../reference/#animations-visualeffects-catalog-pro-only"><code>VisibilityOut</code></a> transitions and firing descendant visibility hooks.</li>
+</ul>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Calling While Unmounted</p>
+<p>If the UI is not mounted (or is currently tearing down), <code>Visible()</code> safely does nothing without throwing: calling it with no arguments returns <code>nil</code>, and passing a boolean is a harmless no-op.</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Non-Destructive Visibility Preservation</p>
+<p>Showing the root UI with <code>.Visible(true)</code> <strong>does not override</strong> descendants that were individually hidden with <code>:Visible(false)</code>. Any child or nested element explicitly hidden on its own stays hidden until you reveal it directly via <code>:Visible(true)</code>.</p>
+</div>
+<hr />
+<h4 id="render">.Render<a class="headerlink" href="#render" title="Permanent link">&para;</a></h4>
+<div class="language-luau highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="o">&lt;</span><span class="nv">_GUI</span><span class="o">&gt;</span><span class="p">.</span><span class="nv">Render</span><span class="o">&lt;</span><span class="nv">E</span><span class="o">&gt;</span><span class="p">(</span><span class="nv">Component</span><span class="p">:</span><span class="w"> </span><span class="nc">PassiveComponent</span><span class="p">&lt;</span><span class="nc">E</span><span class="p">&gt;,</span><span class="w"> </span><span class="nv">Visible</span><span class="p">:</span><span class="w"> </span><span class="nc">boolean</span><span class="err">?</span><span class="p">,</span><span class="w"> </span><span class="nv">AllowDuplicate</span><span class="p">:</span><span class="w"> </span><span class="nc">boolean</span><span class="err">?</span><span class="p">):</span><span class="w"> </span><span class="nc">E</span>
+</span></code></pre></div>
+<p>Dynamically mounts a <a href="../reference/#active-vs-passive-exports">Passive component</a> inside the <a href="../reference/#root-vs-child-element">root element</a> and returns its typed handle.</p>
+<p><strong>Parameters:</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Name</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>Component</code></td>
+<td style="text-align: left;"><code>PassiveComponent&lt;E&gt;</code></td>
+<td style="text-align: left;">The <code>require()</code>d <a href="../reference/#active-vs-passive-exports"><code>&lt;ComponentName&gt;_Component</code></a> module function to render.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Visible</code></td>
+<td style="text-align: left;"><code>boolean?</code></td>
+<td style="text-align: left;">Optional. Defaults to <code>true</code>. Initial visibility of the rendered widget without entrance animation.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>AllowDuplicate</code></td>
+<td style="text-align: left;"><code>boolean?</code></td>
+<td style="text-align: left;">Optional. Defaults to <code>false</code>. Pass <code>true</code> to mount multiple independent copies of the same Passive component in the root element instead of replacing the previous instance.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns:</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>E</code></td>
+<td style="text-align: left;">Strictly typed handle exposing child elements, <code>:Visible()</code>, <code>:Clear()</code>, <code>.Signal.*</code>, <code>.Property.*</code>, and <code>.Modifier.*</code>.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Replacing Identical Components (Default <code>AllowDuplicate = false</code>)</p>
+<p>With <code>AllowDuplicate</code> omitted or <code>false</code>, rendering the exact same Passive module function a second time in the same spot replaces the first instance and logs a warning in Studio. Pass <code>true</code> when spawning repeated items such as inventory cards or list rows.</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Multi-Widget &amp; Unmounted Behavior</p>
+<ul>
+<li>Multiple distinct <a href="../reference/#active-vs-passive-exports">Passive components</a> (or duplicate copies when <code>AllowDuplicate == true</code>) can occupy the same <a href="../reference/#root-vs-child-element">root element</a> simultaneously.</li>
+<li>Calling <code>Render()</code> while the GUI is unmounted safely does nothing and returns an inert handle.</li>
+</ul>
+</div>
+<hr />
+<h4 id="clear">.Clear<a class="headerlink" href="#clear" title="Permanent link">&para;</a></h4>
+<div class="language-luau highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="o">&lt;</span><span class="nv">_GUI</span><span class="o">&gt;</span><span class="p">.</span><span class="nv">Clear</span><span class="p">(</span><span class="nv">Component</span><span class="p">:</span><span class="w"> </span><span class="nc">PassiveComponent</span><span class="p">&lt;</span><span class="nc">any</span><span class="p">&gt;</span><span class="err">?</span><span class="p">):</span><span class="w"> </span><span class="p">()</span>
+</span></code></pre></div>
+<p>Unmounts all matching instances (or all dynamically rendered <a href="../reference/#active-vs-passive-exports">Passive widgets</a> if omitted) inside the <a href="../reference/#root-vs-child-element">root element</a> and cascades cleanup to <a href="../reference/#root-vs-child-element">nested child slots</a>.</p>
+<p><strong>Parameters:</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Name</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>Component</code></td>
+<td style="text-align: left;"><code>PassiveComponent&lt;any&gt;?</code></td>
+<td style="text-align: left;">Optional. Pass a specific component function to remove all instances of that widget, or omit to clear all widgets in the <a href="../reference/#root-vs-child-element">root element</a>.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns:</strong> <code>void</code></p>
+<div class="admonition info">
+<p class="admonition-title">No Payload vs. Specific Component</p>
+<ul>
+<li><strong>No payload (<code>&lt;_GUI&gt;.Clear()</code>):</strong> Unmounts <strong>all</strong> dynamically rendered <a href="../reference/#active-vs-passive-exports">Passive widgets</a> inside the <a href="../reference/#root-vs-child-element">root element</a>, cascades cleanup to their nested <a href="../reference/#root-vs-child-element">child widgets</a>, <a href="../reference/#signal">signals</a>, and <a href="../reference/#animations-visualeffects-catalog-pro-only">animations</a>, and batches the update into a single re-render.</li>
+<li><strong>Specific component (<code>&lt;_GUI&gt;.Clear(Widget)</code>):</strong> Unmounts <strong>all</strong> matching instances of that <a href="../reference/#active-vs-passive-exports">Passive component</a> (and their <a href="../reference/#root-vs-child-element">nested children</a>/resources), leaving all other widgets rendered in the <a href="../reference/#root-vs-child-element">root element</a> untouched. To remove only one duplicate instance, call <code>WidgetHandle:Clear()</code> on the handle returned by <code>.Render(...)</code>. If the component is not currently mounted there (or the UI is unmounted), it safely does nothing.</li>
+</ul>
+</div>
+<hr />
+<h2 id="element-handle-api-_guirootelement-_guirootelementchildelement">Element Handle API (<a href="../reference/#root-vs-child-element"><code>&lt;_GUI&gt;.&lt;RootElement&gt;</code></a> &amp; <a href="../reference/#root-vs-child-element"><code>&lt;_GUI&gt;.&lt;RootElement&gt;.&lt;ChildElement&gt;</code></a>)<a class="headerlink" href="#element-handle-api-_guirootelement-_guirootelementchildelement" title="Permanent link">&para;</a></h2>
+<h4 id="getelement">:GetElement<a class="headerlink" href="#getelement" title="Permanent link">&para;</a></h4>
+<div class="language-luau highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="o">&lt;</span><span class="nv">_GUI</span><span class="o">&gt;</span><span class="p">.</span><span class="o">&lt;</span><span class="nv">RootElement</span><span class="o">&gt;</span><span class="p">:</span><span class="nc">GetElement</span><span class="p">(</span><span class="nv">Timeout</span><span class="p">:</span><span class="w"> </span><span class="nc">number</span><span class="err">?</span><span class="p">):</span><span class="w"> </span><span class="p">&lt;</span><span class="nc">RobloxClass</span><span class="p">&gt;</span><span class="err">?</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="o">&lt;</span><span class="nv">_GUI</span><span class="o">&gt;</span><span class="p">.</span><span class="o">&lt;</span><span class="nv">RootElement</span><span class="o">&gt;</span><span class="p">.</span><span class="o">&lt;</span><span class="nv">ChildElement</span><span class="o">&gt;</span><span class="p">:</span><span class="nc">GetElement</span><span class="p">(</span><span class="nv">Timeout</span><span class="p">:</span><span class="w"> </span><span class="nc">number</span><span class="err">?</span><span class="p">):</span><span class="w"> </span><span class="p">&lt;</span><span class="nc">RobloxClass</span><span class="p">&gt;</span><span class="err">?</span>
+</span></code></pre></div>
+<p>Retrieves the underlying live Roblox <a href="https://create.roblox.com/docs/reference/engine/classes/Instance">Instance</a> for an element handle.</p>
+<p><strong>Parameters:</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Name</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>Timeout</code></td>
+<td style="text-align: left;"><code>number?</code></td>
+<td style="text-align: left;">Optional. Defaults to <code>5</code> seconds; pass <code>0</code> for an instant non-yielding check.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns:</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>&lt;RobloxClass&gt;?</code></td>
+<td style="text-align: left;">The live typed Roblox UI instance (<a href="https://create.roblox.com/docs/reference/engine/classes/Frame"><code>Frame</code></a>, <a href="https://create.roblox.com/docs/reference/engine/classes/TextButton"><code>TextButton</code></a>, etc.), or <code>nil</code> if unmounted, cleared, or timed out.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition info">
+<p class="admonition-title">Polling vs. Synchronous Check</p>
+<p>Passing <code>0</code> (or a negative number) checks synchronously without waiting; omitting <code>Timeout</code> polls per frame for up to <code>5</code> seconds until the UI commits.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Yields</p>
+<p>Yields the calling <a href="https://create.roblox.com/docs/reference/engine/libraries/coroutine">thread</a> frame-by-frame when called before the first UI Framework commit unless <code>Timeout &lt;= 0</code> is passed.</p>
+</div>
+<hr />
+<h4 id="handlevisible">:Visible<a class="headerlink" href="#handlevisible" title="Permanent link">&para;</a></h4>
+<div class="language-luau highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="o">&lt;</span><span class="nv">_GUI</span><span class="o">&gt;</span><span class="p">.</span><span class="o">&lt;</span><span class="nv">RootElement</span><span class="o">&gt;</span><span class="p">:</span><span class="nc">Visible</span><span class="p">(</span><span class="nv">IsVisible</span><span class="p">:</span><span class="w"> </span><span class="nc">boolean</span><span class="err">?</span><span class="p">):</span><span class="w"> </span><span class="nc">boolean</span><span class="err">?</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="o">&lt;</span><span class="nv">_GUI</span><span class="o">&gt;</span><span class="p">.</span><span class="o">&lt;</span><span class="nv">RootElement</span><span class="o">&gt;</span><span class="p">.</span><span class="o">&lt;</span><span class="nv">ChildElement</span><span class="o">&gt;</span><span class="p">:</span><span class="nc">Visible</span><span class="p">(</span><span class="nv">IsVisible</span><span class="p">:</span><span class="w"> </span><span class="nc">boolean</span><span class="err">?</span><span class="p">):</span><span class="w"> </span><span class="nc">boolean</span><span class="err">?</span>
+</span></code></pre></div>
+<p>Reads or sets the logical visibility of an <a href="https://create.roblox.com/docs/reference/engine/classes/GuiObject">element</a> and all of its descendants without disturbing unrelated siblings.</p>
+<p><strong>Parameters:</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Name</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>IsVisible</code></td>
+<td style="text-align: left;"><code>boolean?</code></td>
+<td style="text-align: left;">Optional. Omit to query this element's visibility, or pass <code>true</code> / <code>false</code> to show or hide it.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns:</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>boolean?</code></td>
+<td style="text-align: left;">Logical visibility of this <a href="https://create.roblox.com/docs/reference/engine/classes/GuiObject">element</a> when queried (<code>nil</code> if unmounted/cleared); <code>void</code> when setting.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition info">
+<p class="admonition-title">Read vs. Write Modes</p>
+<ul>
+<li><strong>No arguments (<code>:Visible()</code>):</strong> Returns the element's logical visibility (<code>nil</code> if unmounted or cleared, <code>false</code> immediately while exiting, or <code>true</code> if hidden only due to an ancestor exit transition).</li>
+<li><strong>Boolean argument (<code>:Visible(IsVisible)</code>):</strong> Cascades visibility across the element and its descendants, playing configured <a href="../reference/#animations-visualeffects-catalog-pro-only"><code>VisibilityIn</code></a> / <a href="../reference/#animations-visualeffects-catalog-pro-only"><code>VisibilityOut</code></a> transitions and firing descendant visibility hooks.</li>
+</ul>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Non-Destructive Visibility Preservation</p>
+<p>Revealing a parent element with <code>:Visible(true)</code> <strong>does not override</strong> descendants that were individually hidden with <code>:Visible(false)</code>. Any nested descendant explicitly hidden on its own stays hidden (and is skipped by <a href="../reference/#animations-visualeffects-catalog-pro-only"><code>VisibilityIn</code></a> transitions) until you reveal it directly via <code>:Visible(true)</code>.</p>
+</div>
+<hr />
+<h4 id="handlerender">:Render<a class="headerlink" href="#handlerender" title="Permanent link">&para;</a></h4>
+<div class="language-luau highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="o">&lt;</span><span class="nv">_GUI</span><span class="o">&gt;</span><span class="p">.</span><span class="o">&lt;</span><span class="nv">RootElement</span><span class="o">&gt;</span><span class="p">:</span><span class="nc">Render</span><span class="p">&lt;</span><span class="nc">E</span><span class="p">&gt;(</span><span class="nv">Component</span><span class="p">:</span><span class="w"> </span><span class="nc">PassiveComponent</span><span class="p">&lt;</span><span class="nc">E</span><span class="p">&gt;,</span><span class="w"> </span><span class="nv">Visible</span><span class="p">:</span><span class="w"> </span><span class="nc">boolean</span><span class="err">?</span><span class="p">,</span><span class="w"> </span><span class="nv">PreserveCanvasLayout</span><span class="p">:</span><span class="w"> </span><span class="nc">boolean</span><span class="err">?</span><span class="p">,</span><span class="w"> </span><span class="nv">AllowDuplicate</span><span class="p">:</span><span class="w"> </span><span class="nc">boolean</span><span class="err">?</span><span class="p">):</span><span class="w"> </span><span class="nc">E</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="p">&lt;</span><span class="nc">_GUI</span><span class="p">&gt;.&lt;</span><span class="nc">RootElement</span><span class="p">&gt;.&lt;</span><span class="nc">ChildElement</span><span class="p">&gt;:</span><span class="nc">Render</span><span class="p">&lt;</span><span class="nc">E</span><span class="p">&gt;(</span><span class="nv">Component</span><span class="p">:</span><span class="w"> </span><span class="nc">PassiveComponent</span><span class="p">&lt;</span><span class="nc">E</span><span class="p">&gt;,</span><span class="w"> </span><span class="nv">Visible</span><span class="p">:</span><span class="w"> </span><span class="nc">boolean</span><span class="err">?</span><span class="p">,</span><span class="w"> </span><span class="nv">PreserveCanvasLayout</span><span class="p">:</span><span class="w"> </span><span class="nc">boolean</span><span class="err">?</span><span class="p">,</span><span class="w"> </span><span class="nv">AllowDuplicate</span><span class="p">:</span><span class="w"> </span><span class="nc">boolean</span><span class="err">?</span><span class="p">):</span><span class="w"> </span><span class="nc">E</span>
+</span></code></pre></div>
+<p>Dynamically mounts a <a href="../reference/#active-vs-passive-exports">Passive component</a> inside an <a href="https://create.roblox.com/docs/reference/engine/classes/GuiObject">element</a> and returns its typed handle.</p>
+<p><strong>Parameters:</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Name</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>Component</code></td>
+<td style="text-align: left;"><code>PassiveComponent&lt;E&gt;</code></td>
+<td style="text-align: left;">The <code>require()</code>d <a href="../reference/#active-vs-passive-exports"><code>&lt;ComponentName&gt;_Component</code></a> module function to render.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Visible</code></td>
+<td style="text-align: left;"><code>boolean?</code></td>
+<td style="text-align: left;">Optional. Defaults to <code>true</code>. Initial visibility of the rendered widget.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>PreserveCanvasLayout</code></td>
+<td style="text-align: left;"><code>boolean?</code></td>
+<td style="text-align: left;">Optional. Defaults to <code>true</code>. Automatically maps full-screen canvas coordinates into the slot's local bounds.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>AllowDuplicate</code></td>
+<td style="text-align: left;"><code>boolean?</code></td>
+<td style="text-align: left;">Optional. Defaults to <code>false</code>. Pass <code>true</code> to mount multiple independent copies of the same Passive component in this element instead of replacing the previous instance.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns:</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>E</code></td>
+<td style="text-align: left;">Strictly typed handle for the rendered Passive widget.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition info">
+<p class="admonition-title">How <code>PreserveCanvasLayout</code> Works</p>
+<ul>
+<li><strong><code>true</code> (default):</strong> Snapshots the Passive component's authored root <a href="https://create.roblox.com/docs/reference/engine/classes/GuiObject#Position"><code>Position</code></a> and <a href="https://create.roblox.com/docs/reference/engine/classes/GuiObject#Size"><code>Size</code></a> from the full-screen canvas and automatically remaps them into the parent element's local coordinate space, staying in sync if the viewport or parent slot moves or resizes. Calling <code>.Property.Position</code> / <code>.Property.Size</code> continues to read and write in authored canvas coordinates.</li>
+<li><strong><code>false</code>:</strong> Disables coordinate remapping and uses the widget's raw <a href="https://create.roblox.com/docs/reference/engine/classes/GuiObject#Position"><code>Position</code></a> and <a href="https://create.roblox.com/docs/reference/engine/classes/GuiObject#Size"><code>Size</code></a> directly inside the parent element. Pass <code>false</code> when mounting into containers managed by a <a href="https://create.roblox.com/docs/reference/engine/classes/UIListLayout"><code>UIListLayout</code></a> or <a href="https://create.roblox.com/docs/reference/engine/classes/UIGridLayout"><code>UIGridLayout</code></a>, or when the widget was authored in local slot coordinates.</li>
+</ul>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Scope, Multi-Widget Slots &amp; Unmounted Behavior</p>
+<ul>
+<li>Available on all <code>10</code> element types and supports nested <a href="../reference/#active-vs-passive-exports">Passive-in-Passive rendering</a>.</li>
+<li>Multiple distinct <a href="../reference/#active-vs-passive-exports">Passive components</a> (or duplicate copies when <code>AllowDuplicate == true</code>) can occupy the same element slot simultaneously; with <code>AllowDuplicate</code> omitted or <code>false</code>, rendering the exact same Passive module function a second time in the same spot replaces the first instance and logs a warning in Studio.</li>
+<li>When spawning multiple duplicate cards inside a <a href="https://create.roblox.com/docs/reference/engine/classes/UIListLayout"><code>UIListLayout</code></a> or <a href="https://create.roblox.com/docs/reference/engine/classes/UIGridLayout"><code>UIGridLayout</code></a> container, pass <code>PreserveCanvasLayout = false</code> and set <code>Card.&lt;Root&gt;.Property.LayoutOrder:Set(Index)</code> (with <a href="https://create.roblox.com/docs/reference/engine/classes/UILayout#SortOrder"><code>SortOrder</code></a> set to <code>LayoutOrder</code>) so cards sort deterministically.</li>
+<li>Calling <code>:Render()</code> while unmounted safely does nothing and returns an inert handle.</li>
+</ul>
+</div>
+<hr />
+<h4 id="handleclear">:Clear<a class="headerlink" href="#handleclear" title="Permanent link">&para;</a></h4>
+<div class="language-luau highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="o">&lt;</span><span class="nv">_GUI</span><span class="o">&gt;</span><span class="p">.</span><span class="o">&lt;</span><span class="nv">RootElement</span><span class="o">&gt;</span><span class="p">:</span><span class="nc">Clear</span><span class="p">(</span><span class="nv">Component</span><span class="p">:</span><span class="w"> </span><span class="nc">PassiveComponent</span><span class="p">&lt;</span><span class="nc">any</span><span class="p">&gt;</span><span class="err">?</span><span class="p">):</span><span class="w"> </span><span class="p">()</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="p">&lt;</span><span class="nc">_GUI</span><span class="p">&gt;.&lt;</span><span class="nc">RootElement</span><span class="p">&gt;.&lt;</span><span class="nc">ChildElement</span><span class="p">&gt;:</span><span class="nc">Clear</span><span class="p">(</span><span class="nv">Component</span><span class="p">:</span><span class="w"> </span><span class="nc">PassiveComponent</span><span class="p">&lt;</span><span class="nc">any</span><span class="p">&gt;</span><span class="err">?</span><span class="p">):</span><span class="w"> </span><span class="p">()</span>
+</span></code></pre></div>
+<p>Unmounts all matching instances (or all dynamically rendered <a href="../reference/#active-vs-passive-exports">Passive widgets</a> if omitted) inside an <a href="https://create.roblox.com/docs/reference/engine/classes/GuiObject">element</a> and cascades cleanup to <a href="../reference/#root-vs-child-element">nested child slots</a>.</p>
+<p><strong>Parameters:</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Name</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>Component</code></td>
+<td style="text-align: left;"><code>PassiveComponent&lt;any&gt;?</code></td>
+<td style="text-align: left;">Optional. Specific widget function to remove all matching instances of from this slot, or omit to clear all widgets in the slot.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns:</strong> <code>void</code></p>
+<div class="admonition info">
+<p class="admonition-title">No Payload vs. Specific Component</p>
+<ul>
+<li><strong>No payload (<a href="../reference/#root-vs-child-element"><code>&lt;Element&gt;</code></a><code>:Clear()</code>):</strong> Unmounts <strong>all</strong> dynamically rendered <a href="../reference/#active-vs-passive-exports">Passive widgets</a> inside that element slot, cascades cleanup to their nested <a href="../reference/#root-vs-child-element">child widgets</a>, <a href="../reference/#signal">signals</a>, and <a href="../reference/#animations-visualeffects-catalog-pro-only">animations</a>, and batches the update into a single re-render.</li>
+<li><strong>Specific component (<a href="../reference/#root-vs-child-element"><code>&lt;Element&gt;</code></a><code>:Clear(Widget)</code>):</strong> Unmounts <strong>all</strong> matching instances of that <a href="../reference/#active-vs-passive-exports">Passive component</a> (and their <a href="../reference/#root-vs-child-element">nested children</a>/resources), leaving all other widgets rendered in that element slot untouched. If the component is not currently mounted in that slot (or the UI is unmounted), it safely does nothing.</li>
+</ul>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Clearing Directly from a Rendered Widget Handle</p>
+<p>Calling <code>Widget:Clear()</code> on the handle returned by <code>:Render(...)</code> clears only that specific widget instance cleanly without removing sibling duplicate copies.</p>
+</div>
+<hr />
+<h2 id="imperative-property-modifier-accessors">Imperative Property &amp; Modifier Accessors<a class="headerlink" href="#imperative-property-modifier-accessors" title="Permanent link">&para;</a></h2>
+<h4 id="propertyget">.Property.&lt;(PropertyName)&gt;:Get<a class="headerlink" href="#propertyget" title="Permanent link">&para;</a></h4>
+<div class="language-luau highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="o">&lt;</span><span class="nv">_GUI</span><span class="o">&gt;</span><span class="p">.</span><span class="o">&lt;</span><span class="nv">RootElement</span><span class="o">&gt;</span><span class="p">.</span><span class="nv">Property</span><span class="p">.</span><span class="o">&lt;</span><span class="nv">PropName</span><span class="o">&gt;</span><span class="p">:</span><span class="nc">Get</span><span class="p">():</span><span class="w"> </span><span class="p">&lt;</span><span class="nc">PropType</span><span class="p">&gt;</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="p">&lt;</span><span class="nc">_GUI</span><span class="p">&gt;.&lt;</span><span class="nc">RootElement</span><span class="p">&gt;.&lt;</span><span class="nc">ChildElement</span><span class="p">&gt;.</span><span class="nc">Property</span><span class="p">.&lt;</span><span class="nc">PropName</span><span class="p">&gt;:</span><span class="nc">Get</span><span class="p">():</span><span class="w"> </span><span class="p">&lt;</span><span class="nc">PropType</span><span class="p">&gt;</span>
+</span></code></pre></div>
+<p>Reads a property's value on an <a href="https://create.roblox.com/docs/reference/engine/classes/GuiObject">element</a> in constant time without interacting with the UI Framework's state.</p>
+<p><strong>Parameters:</strong> <code>void</code></p>
+<p><strong>Returns:</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>&lt;PropType&gt;</code></td>
+<td style="text-align: left;">Typed value matching that property (or <code>nil</code> if unmounted, cleared, or excluded).</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition info">
+<p class="admonition-title"><code>:Get()</code> Resolution Tiers</p>
+<ol>
+<li><strong>Pending Frame-0 Write:</strong> Returns any buffered <code>:Set()</code> value queued before the first UI commit.</li>
+<li><strong>Resting Baseline / Authored Value:</strong> Returns the resting animation baseline (ignoring active <a href="../reference/#animations-visualeffects-catalog-pro-only">animations</a>), live animation override, or authored canvas <a href="https://create.roblox.com/docs/reference/engine/classes/GuiObject#Position"><code>Position</code></a> / <a href="https://create.roblox.com/docs/reference/engine/classes/GuiObject#Size"><code>Size</code></a> when <a href="#handlerender"><code>PreserveCanvasLayout</code></a> is enabled.</li>
+<li><strong>Live Instance:</strong> Reads the property directly from the mounted Roblox <a href="https://create.roblox.com/docs/reference/engine/classes/Instance"><code>Instance</code></a>.</li>
+<li><strong>Initial Value / Schema Default:</strong> Falls back to the exported initial property value or the class default if the <a href="https://create.roblox.com/docs/reference/engine/classes/Instance">instance</a> has not committed yet.</li>
+</ol>
+</div>
+<hr />
+<h4 id="propertyset">.Property.&lt;(PropertyName)&gt;:Set<a class="headerlink" href="#propertyset" title="Permanent link">&para;</a></h4>
+<div class="language-luau highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="o">&lt;</span><span class="nv">_GUI</span><span class="o">&gt;</span><span class="p">.</span><span class="o">&lt;</span><span class="nv">RootElement</span><span class="o">&gt;</span><span class="p">.</span><span class="nv">Property</span><span class="p">.</span><span class="o">&lt;</span><span class="nv">PropName</span><span class="o">&gt;</span><span class="p">:</span><span class="nc">Set</span><span class="p">(</span><span class="nv">Value</span><span class="p">:</span><span class="w"> </span><span class="p">&lt;</span><span class="nc">PropType</span><span class="p">&gt;):</span><span class="w"> </span><span class="p">()</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="p">&lt;</span><span class="nc">_GUI</span><span class="p">&gt;.&lt;</span><span class="nc">RootElement</span><span class="p">&gt;.&lt;</span><span class="nc">ChildElement</span><span class="p">&gt;.</span><span class="nc">Property</span><span class="p">.&lt;</span><span class="nc">PropName</span><span class="p">&gt;:</span><span class="nc">Set</span><span class="p">(</span><span class="nv">Value</span><span class="p">:</span><span class="w"> </span><span class="p">&lt;</span><span class="nc">PropType</span><span class="p">&gt;):</span><span class="w"> </span><span class="p">()</span>
+</span></code></pre></div>
+<p>Writes a new value directly to a writable <a href="https://create.roblox.com/docs/reference/engine/classes/GuiObject">element</a> property.</p>
+<p><strong>Parameters:</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Name</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>Value</code></td>
+<td style="text-align: left;"><code>&lt;PropType&gt;</code></td>
+<td style="text-align: left;">New typed value. Finite numbers and vectors out of schema bounds clamp automatically.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns:</strong> <code>void</code></p>
+<div class="admonition info">
+<p class="admonition-title">Frame-0 Buffering &amp; Animation Safety</p>
+<ul>
+<li><strong>Frame-0 Buffering:</strong> Writes made immediately after <code>Mount()</code> (before the first commit) are buffered atomically and applied on the initial frame.</li>
+<li><strong>Animation Overrides &amp; Baselines:</strong> Supports live overrides for <a href="../reference/#animations-visualeffects-catalog-pro-only"><code>Hover*</code></a>, <a href="../reference/#animations-visualeffects-catalog-pro-only"><code>Click*</code></a>, <a href="../reference/#animations-visualeffects-catalog-pro-only"><code>VisibilityIn*</code></a>, <a href="../reference/#animations-visualeffects-catalog-pro-only"><code>VisibilityOut*</code></a>, and <a href="../reference/#animations-visualeffects-catalog-pro-only"><code>StaticLoop*</code></a> parameters without disturbing resting layout baselines during active animations.</li>
+</ul>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Calling While Unmounted</p>
+<p>Calling <code>:Set()</code> before <code>Mount()</code> (or after <code>Unmount()</code> / <code>:Clear()</code>) does <strong>not</strong> buffer or error—it logs a warning in Roblox Studio and silently does nothing in published games.</p>
+</div>
+<div class="admonition danger">
+<p class="admonition-title">Throws</p>
+<p>In Roblox Studio, passing the wrong data type, wrong <code>EnumType</code>, <code>NaN</code>, or <code>±inf</code> throws an <code>error</code> at the call site. In published live games, malformed values fail silently without crashing gameplay.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Excluded &amp; Read-Only Element Properties</p>
+<p><a href="https://create.roblox.com/docs/reference/engine/classes/GuiObject#Visible"><code>Visible</code></a> (always use <code>:Visible()</code>) and editor-only fields (such as master animation style selectors and modern font builders) are excluded from <a href="../reference/#property"><code>.Property</code></a>, while read-only properties (such as <a href="https://create.roblox.com/docs/reference/engine/classes/Instance#Name"><code>Name</code></a> and <a href="https://create.roblox.com/docs/reference/engine/classes/GuiObject#AnchorPoint"><code>AnchorPoint</code></a>) expose <code>:Get()</code> only. See the <strong><a href="../reference/#runtime-property-mutability-catalog">Runtime Property &amp; Modifier Mutability Catalog</a></strong> for the full breakdown.</p>
+</div>
+<hr />
+<h4 id="modifierget">.Modifier.&lt;(ModifierName)&gt;.Property.&lt;(PropertyName)&gt;:Get<a class="headerlink" href="#modifierget" title="Permanent link">&para;</a></h4>
+<div class="language-luau highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="o">&lt;</span><span class="nv">_GUI</span><span class="o">&gt;</span><span class="p">.</span><span class="o">&lt;</span><span class="nv">RootElement</span><span class="o">&gt;</span><span class="p">.</span><span class="nv">Modifier</span><span class="p">.</span><span class="o">&lt;</span><span class="nv">ModifierKey</span><span class="o">&gt;</span><span class="p">.</span><span class="nv">Property</span><span class="p">.</span><span class="o">&lt;</span><span class="nv">PropName</span><span class="o">&gt;</span><span class="p">:</span><span class="nc">Get</span><span class="p">():</span><span class="w"> </span><span class="p">&lt;</span><span class="nc">PropType</span><span class="p">&gt;</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="p">&lt;</span><span class="nc">_GUI</span><span class="p">&gt;.&lt;</span><span class="nc">RootElement</span><span class="p">&gt;.&lt;</span><span class="nc">ChildElement</span><span class="p">&gt;.</span><span class="nc">Modifier</span><span class="p">.&lt;</span><span class="nc">ModifierKey</span><span class="p">&gt;.</span><span class="nc">Property</span><span class="p">.&lt;</span><span class="nc">PropName</span><span class="p">&gt;:</span><span class="nc">Get</span><span class="p">():</span><span class="w"> </span><span class="p">&lt;</span><span class="nc">PropType</span><span class="p">&gt;</span>
+</span></code></pre></div>
+<p>Reads a property on an attached <a href="../reference/#modifier">modifier</a> or active <a href="../reference/#animations-visualeffects-catalog-pro-only">VisualEffect</a> channel.</p>
+<p><strong>Parameters:</strong> <code>void</code></p>
+<p><strong>Returns:</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>&lt;PropType&gt;</code></td>
+<td style="text-align: left;">Typed modifier or VisualEffect property value.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition info">
+<p class="admonition-title">Modifier Keying &amp; VisualEffect Channels</p>
+<ul>
+<li><strong>Multi-Instance Keys:</strong> Multi-instance modifiers use 1-based indexed keys (<code>UIStroke_1</code>..<code>UIStroke_5</code>, <code>UIShadow_1</code>..<code>UIShadow_5</code>, <code>UIShadowGradient_1</code>..<code>UIShadowGradient_5</code>). See <strong><a href="../reference/#modifier"><code>.Modifier</code></a></strong> for details.</li>
+<li><strong>VisualEffect Channels:</strong> Active <a href="../reference/#animations-visualeffects-catalog-pro-only">VisualEffects</a> appear under <code>VisualEffectBodyGradient</code> and <code>VisualEffectStrokeOutline</code>.</li>
+</ul>
+</div>
+<hr />
+<h4 id="modifierset">.Modifier.&lt;(ModifierName)&gt;.Property.&lt;(PropertyName)&gt;:Set<a class="headerlink" href="#modifierset" title="Permanent link">&para;</a></h4>
+<div class="language-luau highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="o">&lt;</span><span class="nv">_GUI</span><span class="o">&gt;</span><span class="p">.</span><span class="o">&lt;</span><span class="nv">RootElement</span><span class="o">&gt;</span><span class="p">.</span><span class="nv">Modifier</span><span class="p">.</span><span class="o">&lt;</span><span class="nv">ModifierKey</span><span class="o">&gt;</span><span class="p">.</span><span class="nv">Property</span><span class="p">.</span><span class="o">&lt;</span><span class="nv">PropName</span><span class="o">&gt;</span><span class="p">:</span><span class="nc">Set</span><span class="p">(</span><span class="nv">Value</span><span class="p">:</span><span class="w"> </span><span class="p">&lt;</span><span class="nc">PropType</span><span class="p">&gt;):</span><span class="w"> </span><span class="p">()</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="p">&lt;</span><span class="nc">_GUI</span><span class="p">&gt;.&lt;</span><span class="nc">RootElement</span><span class="p">&gt;.&lt;</span><span class="nc">ChildElement</span><span class="p">&gt;.</span><span class="nc">Modifier</span><span class="p">.&lt;</span><span class="nc">ModifierKey</span><span class="p">&gt;.</span><span class="nc">Property</span><span class="p">.&lt;</span><span class="nc">PropName</span><span class="p">&gt;:</span><span class="nc">Set</span><span class="p">(</span><span class="nv">Value</span><span class="p">:</span><span class="w"> </span><span class="p">&lt;</span><span class="nc">PropType</span><span class="p">&gt;):</span><span class="w"> </span><span class="p">()</span>
+</span></code></pre></div>
+<p>Writes a runtime-mutable property on an attached <a href="../reference/#modifier">modifier</a> or active <a href="../reference/#animations-visualeffects-catalog-pro-only">VisualEffect</a> channel.</p>
+<p><strong>Parameters:</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Name</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>Value</code></td>
+<td style="text-align: left;"><code>&lt;PropType&gt;</code></td>
+<td style="text-align: left;">New typed value for the writable modifier or VisualEffect field.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns:</strong> <code>void</code></p>
+<div class="admonition info">
+<p class="admonition-title"><code>"Dual"</code> Behavior &amp; Loop Restarts</p>
+<ul>
+<li><strong><a href="../reference/#dual-mode"><code>"Dual"</code></a> Synchronization:</strong> Inside the editor, <code>"Dual"</code> is a single modifier card; on export, it expands into two native instances (<code>_Border</code> + <code>_Contextual</code> for <a href="https://create.roblox.com/docs/reference/engine/classes/UIStroke"><code>UIStroke</code></a>, or <code>_Shape</code> + <code>_Text</code> for <a href="https://create.roblox.com/docs/reference/engine/classes/UIShadow"><code>UIShadow</code></a>). Through <code>.Modifier.&lt;ModifierName&gt;</code>, both split instances stay grouped and update together on <code>:Set()</code> (with <code>:Get()</code> reading the primary <code>_Border</code> / <code>_Shape</code> instance). Always use <code>.Modifier.&lt;ModifierName&gt;.Property.&lt;PropertyName&gt;:Get()</code> / <code>:Set()</code> for property reads and writes rather than mutating instances directly.</li>
+<li><strong>Immediate Loop Restarts:</strong> Updating <a href="../reference/#animations-visualeffects-catalog-pro-only"><code>StaticLoop</code></a> or <a href="../reference/#animations-visualeffects-catalog-pro-only"><code>VisualEffect</code></a> settings restarts that loop immediately.</li>
+</ul>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Calling While Unmounted</p>
+<p>Calling <code>:Set()</code> before <code>Mount()</code> (or after <code>Unmount()</code> / <code>:Clear()</code>) does <strong>not</strong> buffer or error—it logs a warning in Roblox Studio and silently does nothing in published games.</p>
+</div>
+<div class="admonition danger">
+<p class="admonition-title">Throws</p>
+<p>Invalid types, mismatched enums, <code>NaN</code>, or <code>±inf</code> error in Studio and silently no-op in published games. Out-of-bounds finite values clamp automatically (preserving <code>Min &lt;= Max</code> on constraints).</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Read-Only Modifier Fields</p>
+<p>Structural layout properties (<a href="https://create.roblox.com/docs/reference/engine/classes/UICorner#CornerRadius"><code>UICorner.CornerRadius</code></a>, <a href="https://create.roblox.com/docs/reference/engine/classes/UIPadding"><code>UIPadding</code></a>, <a href="https://create.roblox.com/docs/reference/engine/classes/UIListLayout#Padding"><code>UIListLayout.Padding</code></a>, <a href="https://create.roblox.com/docs/reference/engine/classes/UIGridLayout#CellSize"><code>UIGridLayout.CellSize</code></a>, <a href="https://create.roblox.com/docs/reference/engine/classes/UIAspectRatioConstraint"><code>UIAspectRatioConstraint</code></a>, <a href="https://create.roblox.com/docs/reference/engine/classes/UIStroke"><code>UIStroke</code></a>.<a href="https://create.roblox.com/docs/reference/engine/classes/UIStroke#Thickness"><code>Thickness</code></a>/<a href="https://create.roblox.com/docs/reference/engine/classes/UIStroke#StrokeSizingMode"><code>StrokeSizingMode</code></a>/<a href="https://create.roblox.com/docs/reference/engine/classes/UIStroke#BorderOffset"><code>BorderOffset</code></a>, <a href="https://create.roblox.com/docs/reference/engine/classes/UIShadow"><code>UIShadow</code></a>.<a href="https://create.roblox.com/docs/reference/engine/classes/UIShadow#BlurRadius"><code>BlurRadius</code></a>/<a href="https://create.roblox.com/docs/reference/engine/classes/UIShadow#Offset"><code>Offset</code></a>/<a href="https://create.roblox.com/docs/reference/engine/classes/UIShadow#Spread"><code>Spread</code></a>/<a href="../reference/#shadowgradient-proxy"><code>ShadowGradient</code></a>), fixed VisualEffect outline <a href="https://create.roblox.com/docs/reference/engine/classes/UIStroke#Thickness">thickness</a>/<a href="https://create.roblox.com/docs/reference/engine/classes/UIStroke#StrokeSizingMode">sizing mode</a>, and <a href="../reference/#producer-consumer-custom-gradients">same-component Consumer custom gradients</a> are read-only (<code>:Get()</code> only). See the <strong><a href="../reference/#runtime-property-mutability-catalog">Runtime Property &amp; Modifier Mutability Catalog</a></strong> (and <strong><a href="../reference/#producer-consumer-custom-gradients">Producer / Consumer Custom Gradients</a></strong>) for full details.</p>
+</div>
+<hr />
+<h2 id="event-signal-api-_guirootelementsignalevent-_guirootelementchildelementsignalevent">Event Signal API (<code>&lt;_GUI&gt;.&lt;RootElement&gt;.Signal.&lt;Event&gt;</code> &amp; <code>&lt;_GUI&gt;.&lt;RootElement&gt;.&lt;ChildElement&gt;.Signal.&lt;Event&gt;</code>)<a class="headerlink" href="#event-signal-api-_guirootelementsignalevent-_guirootelementchildelementsignalevent" title="Permanent link">&para;</a></h2>
+<p>Available signals per element:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Signal</th>
+<th style="text-align: left;">Applies To</th>
+<th style="text-align: left;">Signature</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><a href="../reference/#signal"><code>OnHover</code></a></td>
+<td style="text-align: left;">All <a href="https://create.roblox.com/docs/reference/engine/classes/GuiObject"><code>Elements</code></a></td>
+<td style="text-align: left;"><code>("Begin" | "End", (Element: GuiObject) -&gt; ())</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../reference/#signal"><code>OnVisibilityIn</code></a></td>
+<td style="text-align: left;">All <a href="https://create.roblox.com/docs/reference/engine/classes/GuiObject"><code>Elements</code></a></td>
+<td style="text-align: left;"><code>("Begin" | "End", (Element: GuiObject) -&gt; ())</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../reference/#signal"><code>OnVisibilityOut</code></a></td>
+<td style="text-align: left;">All <a href="https://create.roblox.com/docs/reference/engine/classes/GuiObject"><code>Elements</code></a></td>
+<td style="text-align: left;"><code>("Begin" | "End", (Element: GuiObject) -&gt; ())</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../reference/#signal"><code>OnClick</code></a></td>
+<td style="text-align: left;"><a href="https://create.roblox.com/docs/reference/engine/classes/TextButton"><code>TextButton</code></a>, <a href="https://create.roblox.com/docs/reference/engine/classes/ImageButton"><code>ImageButton</code></a></td>
+<td style="text-align: left;"><code>("Begin" | "Activated" | "End", (Element: GuiButton) -&gt; ())</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../reference/#signal"><code>OnMount</code></a></td>
+<td style="text-align: left;">All <a href="https://create.roblox.com/docs/reference/engine/classes/GuiObject"><code>Elements</code></a></td>
+<td style="text-align: left;"><code>(Element: Instance) -&gt; ()</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../reference/#signal"><code>OnUnmount</code></a></td>
+<td style="text-align: left;">All <a href="https://create.roblox.com/docs/reference/engine/classes/GuiObject"><code>Elements</code></a></td>
+<td style="text-align: left;"><code>() -&gt; ()</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../reference/#signal"><code>OnFocus</code></a></td>
+<td style="text-align: left;"><a href="https://create.roblox.com/docs/reference/engine/classes/TextBox"><code>TextBox</code></a></td>
+<td style="text-align: left;"><code>"Begin"</code> → <code>(Element: TextBox) -&gt; ()</code><br><code>"End"</code> → <code>(Element: TextBox, EnterPressed: boolean) -&gt; ()</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../reference/#signal"><code>OnTextChanged</code></a></td>
+<td style="text-align: left;"><a href="https://create.roblox.com/docs/reference/engine/classes/TextBox"><code>TextBox</code></a></td>
+<td style="text-align: left;"><code>(Element: TextBox, NewText: string) -&gt; ()</code></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition info">
+<p class="admonition-title"><code>OnClick</code> Phases</p>
+<p><code>"Begin"</code> fires on press start (<code>InputBegan</code>), <code>"Activated"</code> fires only when both press and release happen over the button, and <code>"End"</code> fires when the press is released (even if dragged outside). See <strong><a href="../reference/#signal">Reference — <code>.Signal</code></a></strong> for full details.</p>
+</div>
+<h4 id="signalconnect">.Signal.&lt;(Event)&gt;:Connect<a class="headerlink" href="#signalconnect" title="Permanent link">&para;</a></h4>
+<div class="language-luau highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="o">&lt;</span><span class="nv">_GUI</span><span class="o">&gt;</span><span class="p">.</span><span class="o">&lt;</span><span class="nv">RootElement</span><span class="o">&gt;</span><span class="p">.</span><span class="nv">Signal</span><span class="p">.</span><span class="o">&lt;</span><span class="nv">Event</span><span class="o">&gt;</span><span class="p">:</span><span class="nc">Connect</span><span class="p">(</span><span class="nv">PhaseOrCallback</span><span class="p">,</span><span class="w"> </span><span class="nv">Callback</span><span class="err">?</span><span class="p">):</span><span class="w"> </span><span class="nc">Connection</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="p">&lt;</span><span class="nc">_GUI</span><span class="p">&gt;.&lt;</span><span class="nc">RootElement</span><span class="p">&gt;.&lt;</span><span class="nc">ChildElement</span><span class="p">&gt;.</span><span class="nc">Signal</span><span class="p">.&lt;</span><span class="nc">Event</span><span class="p">&gt;:</span><span class="nc">Connect</span><span class="p">(</span><span class="nv">PhaseOrCallback</span><span class="p">,</span><span class="w"> </span><span class="nv">Callback</span><span class="err">?</span><span class="p">):</span><span class="w"> </span><span class="nc">Connection</span>
+</span></code></pre></div>
+<p>Connects a persistent listener to an element UI event.</p>
+<p><strong>Parameters:</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Name</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>PhaseOrCallback</code></td>
+<td style="text-align: left;"><code>string | function</code></td>
+<td style="text-align: left;">Event phase (<code>"Begin"</code>, <code>"Activated"</code>, <code>"End"</code>) for phased signals, or the callback directly for <code>OnMount</code>, <code>OnUnmount</code>, and <code>OnTextChanged</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Callback</code></td>
+<td style="text-align: left;"><code>function?</code></td>
+<td style="text-align: left;">Handler invoked when the phased event fires.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns:</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>Connection</code></td>
+<td style="text-align: left;">Disconnectable connection object.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Studio Only</p>
+<p>Connecting class-restricted signals (such as <code>OnClick</code> on a <code>Frame</code>, or <code>OnFocus</code> on a <code>TextLabel</code>) prints a warning in Studio and returns a harmless no-op connection.</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Thread Isolation &amp; Mount Persistence</p>
+<p>Each callback runs in its own isolated execution thread; listeners on <code>&lt;_GUI&gt;.&lt;Path&gt;</code> persist across <code>Unmount()</code> → <code>Mount()</code> cycles.</p>
+</div>
+<hr />
+<h4 id="signalonce">.Signal.&lt;(Event)&gt;:Once<a class="headerlink" href="#signalonce" title="Permanent link">&para;</a></h4>
+<div class="language-luau highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="o">&lt;</span><span class="nv">_GUI</span><span class="o">&gt;</span><span class="p">.</span><span class="o">&lt;</span><span class="nv">RootElement</span><span class="o">&gt;</span><span class="p">.</span><span class="nv">Signal</span><span class="p">.</span><span class="o">&lt;</span><span class="nv">Event</span><span class="o">&gt;</span><span class="p">:</span><span class="nc">Once</span><span class="p">(</span><span class="nv">PhaseOrCallback</span><span class="p">,</span><span class="w"> </span><span class="nv">Callback</span><span class="err">?</span><span class="p">):</span><span class="w"> </span><span class="nc">Connection</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="p">&lt;</span><span class="nc">_GUI</span><span class="p">&gt;.&lt;</span><span class="nc">RootElement</span><span class="p">&gt;.&lt;</span><span class="nc">ChildElement</span><span class="p">&gt;.</span><span class="nc">Signal</span><span class="p">.&lt;</span><span class="nc">Event</span><span class="p">&gt;:</span><span class="nc">Once</span><span class="p">(</span><span class="nv">PhaseOrCallback</span><span class="p">,</span><span class="w"> </span><span class="nv">Callback</span><span class="err">?</span><span class="p">):</span><span class="w"> </span><span class="nc">Connection</span>
+</span></code></pre></div>
+<p>Connects a one-shot listener that disconnects automatically before firing once.</p>
+<p><strong>Parameters:</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Name</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>PhaseOrCallback</code></td>
+<td style="text-align: left;"><code>string | function</code></td>
+<td style="text-align: left;">Event phase (<code>"Begin"</code>, <code>"Activated"</code>, <code>"End"</code>) or direct callback for un-phased signals.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Callback</code></td>
+<td style="text-align: left;"><code>function?</code></td>
+<td style="text-align: left;">One-shot handler for phased events.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns:</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>Connection</code></td>
+<td style="text-align: left;">Disconnectable connection object.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition info">
+<p class="admonition-title">Single-Execution Guarantee</p>
+<p>Guarantees single execution even if the listener re-triggers visibility or destroys the GUI inside its callback.</p>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "search.suggest", "navigation.instant", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

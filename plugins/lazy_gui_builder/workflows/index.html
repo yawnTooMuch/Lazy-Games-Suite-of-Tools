@@ -1,0 +1,3454 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentation for the Lazy Games Suite of Tools distribution.">
+      
+      
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../reference/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/LazyGamesIcon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>User Workflows - Lazy Games Suite of Tools</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="dark-yellow" data-md-color-accent="cyan">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#user-workflows" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="Lazy Games Suite of Tools" class="md-header__button md-logo" aria-label="Lazy Games Suite of Tools" data-md-component="logo">
+      
+  <img src="../../../assets/images/LazyGamesIcon.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Lazy Games Suite of Tools
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              User Workflows
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../systems/diary/" class="md-tabs__link">
+          
+  
+  
+  Systems
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../utilities/assignment/" class="md-tabs__link">
+          
+  
+  
+  Utilities
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      
+  
+  
+  
+    
+  
+  
+    
+    
+      
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+  Plugins
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Lazy Games Suite of Tools" class="md-nav__button md-logo" aria-label="Lazy Games Suite of Tools" data-md-component="logo">
+      
+  <img src="../../../assets/images/LazyGamesIcon.png" alt="logo">
+
+    </a>
+    Lazy Games Suite of Tools
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Systems
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Systems
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_1" id="__nav_2_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    _
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    _
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_1_1" id="__nav_2_1_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Diary Framework
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_1_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Diary Framework
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../systems/diary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../systems/diary/apis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    APIs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../systems/diary/examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../systems/diary/best_practices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Best Practices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_1_2" id="__nav_2_1_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bytewave Framework
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_1_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Bytewave Framework
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../systems/bytewave/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../systems/bytewave/apis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    APIs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../systems/bytewave/examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../systems/bytewave/best_practices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Best Practices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_1_3" id="__nav_2_1_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Navigator Framework
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_1_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Navigator Framework
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../systems/navigator/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../systems/navigator/apis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    APIs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../systems/navigator/examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../systems/navigator/best_practices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Best Practices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_1_4" id="__nav_2_1_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FlowMotion Framework
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_1_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    FlowMotion Framework
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../systems/flowmotion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../systems/flowmotion/apis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    APIs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../systems/flowmotion/examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../systems/flowmotion/best_practices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Best Practices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_1_5" id="__nav_2_1_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Soundora Framework
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_1_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Soundora Framework
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../systems/soundora/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../systems/soundora/apis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    APIs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../systems/soundora/examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../systems/soundora/best_practices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Best Practices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Utilities
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Utilities
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    _
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    _
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1_1" id="__nav_3_1_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assignment Library
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_1_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Assignment Library
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../utilities/assignment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../utilities/assignment/apis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    APIs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../utilities/assignment/examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../utilities/assignment/best_practices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Best Practices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1_2" id="__nav_3_1_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reaper Library
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_1_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reaper Library
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../utilities/reaper/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../utilities/reaper/apis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    APIs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../utilities/reaper/examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../utilities/reaper/best_practices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Best Practices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1_3" id="__nav_3_1_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Relay Library
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_1_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Relay Library
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../utilities/relay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../utilities/relay/apis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    APIs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../utilities/relay/examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../utilities/relay/best_practices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Best Practices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1_4" id="__nav_3_1_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stamp Library
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_1_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Stamp Library
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../utilities/stamp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../utilities/stamp/apis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    APIs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../utilities/stamp/examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../utilities/stamp/best_practices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Best Practices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1_5" id="__nav_3_1_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Twin Framework
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_1_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Twin Framework
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../utilities/twin/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../utilities/twin/apis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    APIs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../utilities/twin/examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../utilities/twin/best_practices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Best Practices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plugins
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Plugins
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_1" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4_1" id="__nav_4_1_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    _
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    _
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_1_1" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4_1_1" id="__nav_4_1_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lazy GUI Builder
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_1_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_1_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Lazy GUI Builder
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User Workflows
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#opening-the-plugin-workspace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Opening the Plugin Workspace
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adding-elements-to-the-canvas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adding Elements to the Canvas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Adding Elements to the Canvas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#live-canvas-feedback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Live Canvas Feedback
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alignment-guides-grid-overlaypro-snappingpro" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alignment Guides, Grid OverlayPro &amp; SnappingPro
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#managing-the-ui-tree-history" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Managing the UI Tree &amp; History
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Managing the UI Tree &amp; History">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#toolbar-actions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Toolbar Actions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#row-gestures-reparenting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Row Gestures &amp; Reparenting
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#editing-properties-colorgradient-modals-macrospro" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Editing Properties, Color/Gradient Modals &amp; MacrosPro
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Editing Properties, Color/Gradient Modals &amp; MacrosPro">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#inspector-inputs-sub-editors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inspector Inputs &amp; Sub-Editors
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#one-click-layout-typography-macrospro" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One-Click Layout &amp; Typography MacrosPro
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adding-removing-modifiers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adding &amp; Removing Modifiers
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sharing-custom-visual-effects-producer-consumerpro" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sharing Custom Visual Effects (Producer / Consumer)Pro
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exporting-your-build-export-build" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exporting Your Build (Export Build)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exporting Your Build (Export Build)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#generated-studio-explorer-layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Generated Studio Explorer Layout
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#importing-designs-import-build" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Importing Designs (Import Build)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../apis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    APIs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../best_practices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Best Practices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../update_timeline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Update Timeline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#opening-the-plugin-workspace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Opening the Plugin Workspace
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adding-elements-to-the-canvas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adding Elements to the Canvas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Adding Elements to the Canvas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#live-canvas-feedback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Live Canvas Feedback
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alignment-guides-grid-overlaypro-snappingpro" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alignment Guides, Grid OverlayPro &amp; SnappingPro
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#managing-the-ui-tree-history" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Managing the UI Tree &amp; History
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Managing the UI Tree &amp; History">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#toolbar-actions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Toolbar Actions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#row-gestures-reparenting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Row Gestures &amp; Reparenting
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#editing-properties-colorgradient-modals-macrospro" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Editing Properties, Color/Gradient Modals &amp; MacrosPro
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Editing Properties, Color/Gradient Modals &amp; MacrosPro">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#inspector-inputs-sub-editors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inspector Inputs &amp; Sub-Editors
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#one-click-layout-typography-macrospro" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One-Click Layout &amp; Typography MacrosPro
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adding-removing-modifiers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adding &amp; Removing Modifiers
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sharing-custom-visual-effects-producer-consumerpro" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sharing Custom Visual Effects (Producer / Consumer)Pro
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exporting-your-build-export-build" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exporting Your Build (Export Build)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exporting Your Build (Export Build)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#generated-studio-explorer-layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Generated Studio Explorer Layout
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#importing-designs-import-build" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Importing Designs (Import Build)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="user-workflows">User Workflows<a class="headerlink" href="#user-workflows" title="Permanent link">&para;</a></h1>
+<p>Step-by-step operational guide for authoring, organizing, inspecting, animating<sup>Pro</sup>, exporting, and importing interfaces inside Roblox Studio.</p>
+<hr />
+<h2 id="opening-the-plugin-workspace">Opening the Plugin Workspace<a class="headerlink" href="#opening-the-plugin-workspace" title="Permanent link">&para;</a></h2>
+<p><strong>Where to find it:</strong> Roblox Studio <strong>Plugins</strong> tab → <strong>Lazy GUI Builder</strong> toolbar<br />
+<strong>Required Selection:</strong> <em>None.</em></p>
+<ol>
+<li>Click <strong>Elements Provider</strong> <em>(Tooltip: "Toggle Elements Provider")</em> to open the floating element creation palette (<code>132 px</code> tall; drag its right handle between <code>130 px</code> and <code>1210 px</code> wide).</li>
+<li>Click <strong>UI Tree</strong> <em>(Tooltip: "Toggle UI Tree")</em> to open the floating hierarchy outliner (<code>400 px</code> tall; drag its title bar to reposition or right handle to widen from <code>250 px</code> minimum).</li>
+<li>Click <strong>Properties Editor</strong> <em>(Tooltip: "Toggle Properties Editor")</em> to open the native <a href="https://create.roblox.com/docs/reference/engine/classes/DockWidgetPluginGui">DockWidgetPluginGui</a> inspector (docked Right by default, <code>300 × 400 px</code> initial floating size, <code>250 × 200 px</code> minimum; drag the middle column divider to resize label vs. input widths).</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Edit Mode Only</p>
+<p><strong>Lazy GUI Builder</strong> runs exclusively in Roblox Studio <strong>Edit Mode</strong> and does not load during an active <strong>Play Test</strong> or <strong>Run</strong> session. Stop any running test session before opening the workspace panels, editing designs, or exporting builds.</p>
+</div>
+<hr />
+<h2 id="adding-elements-to-the-canvas">Adding Elements to the Canvas<a class="headerlink" href="#adding-elements-to-the-canvas" title="Permanent link">&para;</a></h2>
+<p><strong>Where to find it:</strong> <strong>Elements Provider</strong> palette<br />
+<strong>Required Selection:</strong> <em>None.</em></p>
+<ol>
+<li>Press and hold <code>MouseButton1</code> on any of the <code>10</code> supported <a href="https://create.roblox.com/docs/reference/engine/classes/GuiObject">GuiObject</a> cards (<code>Frame</code>, <code>TextLabel</code>, <code>TextButton</code>, <code>TextBox</code>, <code>ImageLabel</code>, <code>ImageButton</code>, <code>ScrollingFrame</code>, <code>CanvasGroup</code>, <code>VideoFrame</code>, <code>ViewportFrame</code>).</li>
+<li>Drag across the stage—a translucent green <code>100 × 100 px</code> preview tracks your cursor.</li>
+<li>Release <code>MouseButton1</code> to place the element:<ul>
+<li>Every element dragged from <strong>Elements Provider</strong> spawns at the stage root as a top-level container by default, regardless of any active selection. <em>(To nest elements inside another container, drag rows onto a target row inside the <strong>UI Tree</strong>.)</em></li>
+<li>On notched mobile previews, placement automatically accounts for active safe-area side padding so the element lands exactly under the ghost preview.</li>
+</ul>
+</li>
+</ol>
+<h3 id="live-canvas-feedback">Live Canvas Feedback<a class="headerlink" href="#live-canvas-feedback" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Selection Flash:</strong> Selecting a visible element pulses a highlight <code>10</code> times at <code>0.2s</code> intervals (<code>~2.0s</code>). Inside layout containers (<code>UIListLayout</code>, <code>UIGridLayout</code>, <code>UIPageLayout</code>), the highlight displays as an overlay so sibling order is unaffected.</li>
+<li><strong>AnchorPoint Marker:</strong> Focusing/editing <code>AnchorPoint</code> (or scrubbing <code>AnchorPoint</code> dials<sup>Pro</sup> and running AnchorPoint macros<sup>Pro</sup>) shows a <code>6 × 6 px</code> dark circle (<code>1.5 px</code> white ring, <code>2 × 2 px</code> red dot) at the live anchor coordinates, auto-hiding after <code>3s</code>.</li>
+<li><strong>Toast Notifications:</strong> Validation errors and confirmation alerts slide in at the top (<code>330 × 40 px</code>), pause for <code>1.5s</code>, and fade cleanly.</li>
+</ul>
+<hr />
+<h2 id="alignment-guides-grid-overlaypro-snappingpro">Alignment Guides, Grid Overlay<sup>Pro</sup> &amp; Snapping<sup>Pro</sup><a class="headerlink" href="#alignment-guides-grid-overlaypro-snappingpro" title="Permanent link">&para;</a></h2>
+<p><strong>Where to find it:</strong> <strong>Properties Editor</strong> → <strong>Transform</strong> → <strong>Position</strong> / <strong>Size</strong> / <strong>Rotation</strong> (<code>⚙</code> gear icons)<br />
+<strong>Required Selection:</strong> Any visible element in the workspace.</p>
+<ol>
+<li>Drag the <strong>Position</strong> or <strong>Size</strong> 2D trackpad (or scrub its X/Y dials) to activate live canvas guides against stationary visible elements (hidden elements and descendants of the dragged element are ignored):<ul>
+<li><strong>Edge, Center &amp; Anchor Guides:</strong> Dual-tone Neon Red-Orange lines illuminate whenever <code>Min</code>, <code>Center</code>, <code>Max</code>, or <code>AnchorPoint</code> aligns within <code>1 px</code>.</li>
+<li><strong>Equal-Padding &amp; Distance Pills:</strong> Positive opposing parent margins matching within <code>1 px</code> automatically render gap stems (<code>15 px</code> clearance) and pixel pills (for gaps <code>&gt;= 30 px</code>). Enable <strong>Always Show Alignment</strong> in the Position or Size <code>⚙</code> modal to view all non-negative parent edge distances continuously.</li>
+</ul>
+</li>
+<li>Scrub <strong>Rotation</strong> to project <code>4</code> full-canvas angled guidelines extending from all four edge midpoints along <code>Rotation</code> and <code>Rotation + 90°</code>.</li>
+<li>Configure snapping<sup>Pro</sup> inside the <strong>Position</strong> or <strong>Size</strong> <code>⚙</code> modal:<ul>
+<li>Enable <strong>Grid Snapping</strong><sup>Pro</sup> (<code>Grid Size</code> <code>2 – 128 px</code>, default <code>10 px</code>) to render parent-aligned snap gridlines.</li>
+<li>Enable <strong>Element-Aware Snapping</strong><sup>Pro</sup> (Position <code>⚙</code>, default threshold <code>4 px</code>) to snap edges, centers, and anchors in priority order: <strong>Tier 1</strong> immediate siblings → <strong>Tier 2</strong> same top-level root component → <strong>Tier 3</strong> any other visible element → <strong>Fallback</strong> nearest grid line within <strong>Snapping Threshold</strong>.</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2 id="managing-the-ui-tree-history">Managing the UI Tree &amp; History<a class="headerlink" href="#managing-the-ui-tree-history" title="Permanent link">&para;</a></h2>
+<p><strong>Where to find it:</strong> <strong>UI Tree</strong> toolbar &amp; hierarchy rows<br />
+<strong>Required Selection:</strong> Optional depending on action.</p>
+<h3 id="toolbar-actions">Toolbar Actions<a class="headerlink" href="#toolbar-actions" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Deselect (<code>□</code>):</strong> Clears active element selection.</li>
+<li><strong>Undo (<code>↩</code>) / Redo (<code>↪</code>):</strong> Steps backward or forward through workspace edit history.</li>
+<li><strong>Trash Drop-Zone (<code>🗑️</code>):</strong> Drop a dragged node here to delete it and all descendants (glows red on hover).</li>
+<li><strong>Duplicate Drop-Zone (<code>🗄️</code>):</strong> Drop a dragged node here to deep-duplicate it and all descendants (glows green on hover; remaps internal Custom VisualEffect Producer/Consumer links<sup>Pro</sup> automatically).</li>
+<li><strong>Export Build (<code>📤</code>):</strong> Opens the <strong>Export Build</strong> dialog.</li>
+<li><strong>Import Build (<code>📥</code>):</strong> Opens the <strong>Import Build</strong> dialog.</li>
+<li><strong>Toggle All Visibility (<code>◉</code> / <code>○</code>):</strong> Toggles visibility of the live stage preview globally.</li>
+</ul>
+<h3 id="row-gestures-reparenting">Row Gestures &amp; Reparenting<a class="headerlink" href="#row-gestures-reparenting" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Click any row to select it and edit on the <strong>Properties Editor</strong>, or click its expand arrow to reveal nested children (containers with multiple children display a subtle <code>1 px</code> guide border around their expanded group).</li>
+<li>Press and hold <code>MouseButton1</code> on a row for <code>1.0s</code> to lift it as a drag ghost.</li>
+<li>Release <code>MouseButton1</code> over your intended destination:<ul>
+<li><strong>Another Row (hold hover <code>0.5s</code>):</strong> Reparents the dragged element inside that container while preserving its visual screen position and size <em>(if the destination has a layout modifier such as <code>UIListLayout</code> or <code>UIGridLayout</code>, the layout takes ownership of child placement)</em>.</li>
+<li><strong>Itself, Empty Space, or Outside UI Tree:</strong> Releasing back over the dragged row itself, over blank areas with no target row hovered, or outside the <strong>UI Tree</strong> window promotes/detaches it to become a <strong>root container</strong>.</li>
+<li><strong>Trash (<code>🗑️</code>) / Duplicate (<code>🗄️</code>):</strong> Deletes the subtree or deep-duplicates it to the root level.</li>
+</ul>
+</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Validation Rule</p>
+<p>Dropping a parent container inside one of its own descendants would create an invalid circular hierarchy, so it is blocked automatically—the drag cancels with no changes made and shows the error toast <code>"Node Reparenting Failed. Invalid Target Node."</code>.</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Undo / Redo</p>
+<p>Edit history retains up to <code>1000</code> deep snapshots. Continuous dial/trackpad scrubs group into a single snapshot upon release, and branching redo timelines are restored automatically if you undo back past a branch point.</p>
+</div>
+<hr />
+<h2 id="editing-properties-colorgradient-modals-macrospro">Editing Properties, Color/Gradient Modals &amp; Macros<sup>Pro</sup><a class="headerlink" href="#editing-properties-colorgradient-modals-macrospro" title="Permanent link">&para;</a></h2>
+<p><strong>Where to find it:</strong> <strong>Properties Editor</strong><br />
+<strong>Required Selection:</strong> Any element in the <strong>UI Tree</strong>.</p>
+<h3 id="inspector-inputs-sub-editors">Inspector Inputs &amp; Sub-Editors<a class="headerlink" href="#inspector-inputs-sub-editors" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Text &amp; Tuple Fields:</strong> Edit <code>string</code>, <code>number</code>, <a href="https://create.roblox.com/docs/reference/engine/datatypes/UDim2">UDim2</a>, <a href="https://create.roblox.com/docs/reference/engine/datatypes/UDim">UDim</a>, <a href="https://create.roblox.com/docs/reference/engine/datatypes/Vector2">Vector2</a>, and <a href="https://create.roblox.com/docs/reference/engine/datatypes/Vector3">Vector3</a> values and press <span class="keys"><kbd class="key-enter">Enter</kbd></span> (or click away) to commit. Out-of-range numbers clamp cleanly; malformed syntax shows a top error toast without altering your UI.</li>
+<li><strong>Precision Dials &amp; Trackpads:</strong> Scrub smoothly at 60 FPS, or click the adjacent/centered <code>⚙</code> button to tune sensitivity (persisted per place; Free includes <code>Position</code>, <code>Size</code>, and <code>Rotation</code> controls, while non-Transform property/modifier dials are Pro-only).</li>
+<li><strong>Color Picker (<code>360 × 224 px</code>):</strong> Click any <a href="https://create.roblox.com/docs/reference/engine/datatypes/Color3">Color3</a> swatch to pick Hue, Saturation/Value, RGB, or Hex. Use the <strong>Screen Eyedropper</strong> by dragging onto any Studio UI element for <code>BackgroundColor3</code>, or hold <span class="keys"><kbd class="key-shift">Shift</kbd></span> + Drag for <code>TextColor3</code> / <code>ImageColor3</code>.</li>
+<li><strong>Gradient Editor (<code>360 × 308 px</code>):</strong> Click any <a href="https://create.roblox.com/docs/reference/engine/datatypes/ColorSequence">ColorSequence</a> swatch to manage <code>2 – 20</code> color stops (endpoint stops <code>0</code> and <code>1</code> stay pinned; integrated Color Picker + <code>Drag</code>/<code>Shift+Drag</code> Eyedropper included).</li>
+<li><strong>Transparency Editor (<code>300 × 182 px</code>):</strong> Click any <a href="https://create.roblox.com/docs/reference/engine/datatypes/NumberSequence">NumberSequence</a> swatch to place <code>2 – 20</code> opacity keypoints (interior stop times clamp within <code>[Prev.Time + 0.01, Next.Time - 0.01]</code>).</li>
+</ul>
+<h3 id="one-click-layout-typography-macrospro">One-Click Layout &amp; Typography Macros<sup>Pro</sup><a class="headerlink" href="#one-click-layout-typography-macrospro" title="Permanent link">&para;</a></h3>
+<p>Expand <strong>Macros</strong><sup>Pro</sup> in the inspector to apply lossless visual conversions (each pushes an Undo snapshot):</p>
+<ul>
+<li><strong>Scale ↔ Offset Unit Converters:</strong> Convert <code>Position</code>, <code>Size</code>, <code>CanvasSize</code>, <code>TileSize</code>, <code>UIPadding</code>, <code>UICorner</code>, <code>UIListLayout.Padding</code>, <code>UIGridLayout</code> (<code>CellPadding</code>, <code>CellSize</code>), <code>UIStroke</code> (<code>Thickness</code> ↔ <code>ScaledSize</code>/<code>FixedSize</code>, <code>BorderOffset</code>), active VisualEffect Outline strokes, and <code>UIShadow</code> (<code>BlurRadius</code>, <code>Offset</code>, <code>Spread</code>) without changing rendered pixel dimensions.</li>
+<li><strong>AnchorPoint Macros:</strong> Click <strong>Auto-Detect AnchorPoint</strong> to snap to the nearest corner/edge/center (<code>0</code>, <code>0.5</code>, <code>1</code>) with zero visual jump, or <strong>Center AnchorPoint</strong> for <code>(0.5, 0.5)</code>.</li>
+<li><strong>Auto-Center X / Auto-Center Y:</strong> Centers the element inside its parent while respecting <code>Rotation</code> and preserving Scale/Offset modes.</li>
+<li><strong>Lock Aspect Ratio / AutoBounds / Text AutoScale:</strong> Toggle proportional aspect locking, clamp responsive growth/shrink bounds (<code>0 – 100%</code>, floored <code>&gt;= 1 px</code>), or enable <code>TextScaled</code> with <code>MinTextSize</code> (<code>1 – 50 pt</code>) and inner padding (<code>0 – 50 px</code>).</li>
+<li><strong>Quick ZIndex &amp; Quick LayoutOrder:</strong> Step siblings forward/backward or normalize sibling indices cleanly to <code>1, 2, 3...</code>.</li>
+</ul>
+<h3 id="adding-removing-modifiers">Adding &amp; Removing Modifiers<a class="headerlink" href="#adding-removing-modifiers" title="Permanent link">&para;</a></h3>
+<p>Expand <strong>Modifiers</strong> at the bottom of the inspector and pick from <code>+ Add Modifier</code> (click <code>X</code> on a card to remove it):</p>
+<ul>
+<li>Only <code>UIStroke</code> and <code>UIShadow</code> support multiple instances per element (up to <code>5</code> each; an active VisualEffect Outline<sup>Pro</sup> consumes <code>1</code> slot of the <code>UIStroke</code> budget). Per Roblox's <code>UIStroke</code> rules, at most <strong>one</strong> <code>Contextual</code> (or <code>"Dual"</code>) stroke may exist per element across all <code>UIStroke</code> cards and any outline <code>VisualEffect</code><sup>Pro</sup>—additional strokes automatically default to <code>Border</code> mode (use distinct <code>ZIndex</code> values <code>1–5</code> when stacking <code>Border</code> layers).</li>
+<li>Layout modifiers (<code>UIListLayout</code>, <code>UIGridLayout</code>, <code>UIPageLayout</code>, <code>UITableLayout</code>) are mutually exclusive (<code>1</code> per element), and <code>UIFlexItem</code> pairs strictly with <code>UIListLayout</code>.</li>
+<li><code>UITextSizeConstraint</code> is restricted to text elements (<code>TextLabel</code>, <code>TextButton</code>, <code>TextBox</code>); <code>UICorner</code> and <code>UIPageLayout</code> cannot be added to <code>ScrollingFrame</code>; <code>UIGradient</code> cannot be added to <code>ScrollingFrame</code> or <code>TextBox</code>.</li>
+</ul>
+<hr />
+<h2 id="sharing-custom-visual-effects-producer-consumerpro">Sharing Custom Visual Effects (Producer / Consumer)<sup>Pro</sup><a class="headerlink" href="#sharing-custom-visual-effects-producer-consumerpro" title="Permanent link">&para;</a></h2>
+<p><strong>Where to find it:</strong> <strong>Properties Editor</strong> → <strong>Animation</strong><sup>Pro</sup> → <code>VisualEffectBodyGradient</code> / <code>VisualEffectOutlineStrokeGradient</code><br />
+<strong>Required Selection:</strong> Producer element first, then Consumer element(s).</p>
+<ol>
+<li>Select your source element and set <code>VisualEffectBodyGradient</code> or <code>VisualEffectOutlineStrokeGradient</code> to <a href="../reference/#producer-consumer-custom-gradients"><code>"Custom"</code></a>. This promotes it to a <strong>Producer</strong> and unlocks its <code>ColorSequence</code> gradient editor.</li>
+<li>Select another element and open the same channel dropdown—select <code>"Custom_&lt;ProducerName&gt;"</code> to link it as a <strong>Consumer</strong>.</li>
+<li>Edit the Producer's <code>ColorSequence</code> (or rename the Producer); every linked Consumer reflects the color curve in real time while retaining its own independent <code>Duration</code>, <code>Cooldown</code>, <code>Rotation</code>, rendering mode, triggers, and stroke geometry.</li>
+<li>To switch back, pick another style on the Consumer—or delete/change the Producer off <code>"Custom"</code> to automatically revert linked Consumers to their previous backed-up states.</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Same-Component vs. Cross-Component Links</p>
+<p>Consumers can link to a Producer either inside the same root tree or in a separate component (linking across components logs an advisory warning). During export, same-component Consumers stay live-synced to their Producer's gradient, while cross-component Consumers automatically become standalone <code>"Custom"</code> elements carrying a copy of the Producer's gradient so the exported file has no external cross-tree dependencies.</p>
+</div>
+<hr />
+<h2 id="exporting-your-build-export-build">Exporting Your Build (<code>Export Build</code>)<a class="headerlink" href="#exporting-your-build-export-build" title="Permanent link">&para;</a></h2>
+<p><strong>Where to find it:</strong> <strong>UI Tree</strong> toolbar → <code>Export Build (📤)</code><br />
+<strong>Required Selection:</strong> Select the root element in the <strong>UI Tree</strong> (defaults <strong>Component Name</strong> to the sanitized element name, or <code>"MyUI"</code>).</p>
+<ol>
+<li>Enter a valid <strong>Component Name</strong> (alphanumeric + underscores, cannot start with a digit).</li>
+<li>Choose a target format <em>(Free exports only to <code>React-Luau</code>)</em>:<ul>
+<li><strong><code>Skeleton</code></strong><sup>Pro</sup> <em>(Default in Pro)</em>: Outputs resting Roblox UI instances directly under a <a href="https://create.roblox.com/docs/reference/engine/classes/ScreenGui">ScreenGui</a> (<code>IgnoreGuiInset = true</code>, <code>ScreenInsets = Enum.ScreenInsets.DeviceSafeInsets</code>) with zero scripts or framework dependencies—ready for <code>StarterGui</code>. Preserves active animation and <code>VisualEffect</code> metadata<sup>Pro</sup> as Roblox Instance Attributes (plus <code>NodeId</code> on <code>Custom</code> VisualEffect Producers) for round-trip re-import.</li>
+<li><strong><code>React-Luau</code></strong>: Outputs both an embeddable <strong>Passive</strong> component (<code>&lt;ComponentName&gt;_Component</code>) and a standalone <strong>Active</strong> GUI host (<code>&lt;ComponentName&gt;_GUI</code>), plus shared client dependencies. Leave <strong>Export with Framework</strong> checked (default) unless you already have your framework of choice deployed.</li>
+</ul>
+</li>
+<li>Click <strong>Export</strong>.</li>
+</ol>
+<h3 id="generated-studio-explorer-layout">Generated Studio Explorer Layout<a class="headerlink" href="#generated-studio-explorer-layout" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>ServerStorage/
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>└── Lazy_GUI_Builder_Outputs/
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    ├── Settings                              (StringValue: persisted project preferences)
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    ├── Skeleton/                             (Pro Only)
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    │   └── &lt;ComponentName&gt;                   (ScreenGui: static instances + preserved attributes)
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    └── React_Luau/
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>        ├── Passive_Components/
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>        │   └── &lt;ComponentName&gt;_Component     (ModuleScript: embeddable React component)
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>        └── Active_Standalone_GUIs/
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>            └── &lt;ComponentName&gt;_GUI           (ModuleScript: standalone GUI host &amp; runtime API)
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>StarterPlayer/
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>└── StarterPlayerScripts/
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>    └── Lazy_GUI_Builder_Dependencies/        (Auto-deployed client dependencies)
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>        ├── Framework/
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>        │   └── React_Luau                    (Deployed when Export with Framework is checked)
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>        ├── Runtime/                          (Pro Only)
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>        │   └── AnimationRuntime              (Deployed/tree-shakin when animated exports exist)
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>        └── PropertyValues/
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>            └── ValueBoundary                 (Deployed on UI framework export for runtime clamping)
+</span></code></pre></div>
+<div class="admonition danger">
+<p class="admonition-title">Overwrites Existing Output</p>
+<p>Exporting under an existing <strong>Component Name</strong> and target replaces the previous generated module or <code>ScreenGui</code><sup>Pro</sup> in <code>ServerStorage</code> and reconciles shared animation presets<sup>Pro</sup> in <code>StarterPlayerScripts</code>. Always assign distinct <strong>Component Name</strong>s to distinct animated<sup>Pro</sup> GUIs.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Validation Rule</p>
+<p>Both <code>Skeleton</code><sup>Pro</sup> and <code>React-Luau</code> enforce identifier (<code>^[%a_][%w_]*$</code>), unique-per-parent sibling naming, and reserved handle-name rules. Invalid elements abort export with an <code>"Export Failed. [Reason]"</code> notification banner.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Plugin Permission Required</p>
+<p>Script generation and dependency deployment require Roblox Studio <strong>Script Injection</strong> permission.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Auto-Deployed Dependencies</p>
+<p><code>ServerStorage</code> does not replicate to players at runtime. Move or copy generated <code>&lt;ComponentName&gt;_GUI</code> and <code>&lt;ComponentName&gt;_Component</code> modules into <code>ReplicatedStorage</code> (or <code>StarterPlayerScripts</code>), keep <code>StarterPlayerScripts/Lazy_GUI_Builder_Dependencies</code> in place, and <code>require()</code> them from a <code>LocalScript</code>. <em>(For <code>Skeleton</code><sup>Pro</sup>, copy the <code>ScreenGui</code> directly into <code>StarterGui</code>.)</em></p>
+</div>
+<hr />
+<h2 id="importing-designs-import-build">Importing Designs (<code>Import Build</code>)<a class="headerlink" href="#importing-designs-import-build" title="Permanent link">&para;</a></h2>
+<p><strong>Where to find it:</strong> <strong>UI Tree</strong> toolbar → <code>Import Build (📥)</code><br />
+<strong>Required Selection:</strong> Select a compatible script or UI instance in Studio's <strong>Explorer</strong> window while the modal is open.</p>
+<ol>
+<li>Check the live status badge inside the dialog:<ul>
+<li><strong>From Script (Blue Badge):</strong> Any exported <code>&lt;ComponentName&gt;_Component</code> or <code>&lt;ComponentName&gt;_GUI</code> <code>ModuleScript</code>. Performs a 100% lossless restore including properties, Modern Fonts<sup>Pro</sup>, all 15 modifiers, animations<sup>Pro</sup>, VisualEffects<sup>Pro</sup>, and <code>Custom</code> links<sup>Pro</sup>.</li>
+<li><strong>From Studio Instance (Green Badge):</strong> Any native <code>GuiObject</code>, <code>ScreenGui</code>, or <code>Folder</code> containing supported UI elements (including <code>Skeleton</code> exports<sup>Pro</sup>). Restores all <code>10</code> element classes, <code>15</code> modifiers (including nested shadow gradients), active animation and <code>VisualEffect*</code> Attributes<sup>Pro</sup>, and Producer <code>NodeId</code> links<sup>Pro</sup> while skipping unsupported children, disambiguating duplicate sibling names (<code>_2</code>, <code>_3</code>), and normalizing deprecated enums.</li>
+<li><strong>Invalid Selection (Orange / Red Badge):</strong> Empty or unsupported selection; <strong>Import</strong> stays disabled.</li>
+</ul>
+</li>
+<li>Pick an <strong>Import Mode</strong>:<ul>
+<li><strong><code>Append</code></strong> <em>(Default)</em>: Adds the imported tree as a new root node/element alongside your existing canvas, regenerating IDs on collision.</li>
+<li><strong><code>Replace Selected</code></strong>: Replaces the currently selected UI Tree node(s)/element(s) and its subtree in-place (requires an element selected in the <strong>UI Tree</strong>).</li>
+<li><strong><code>Replace All</code></strong>: Clears the entire workspace canvas and loads the imported tree with its original IDs preserved.</li>
+</ul>
+</li>
+<li>Click <strong>Import</strong>.</li>
+</ol>
+<div class="admonition danger">
+<p class="admonition-title">Overwrites Existing Output</p>
+<p><strong><code>Replace Selected</code></strong> destroys the selected subtree on the canvas and detaches external consumers if a replaced Custom VisualEffect Producer<sup>Pro</sup> is removed or switched off <code>"Custom"</code>. <strong><code>Replace All</code></strong> wipes the entire current canvas workspace (both record an Undo snapshot).</p>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "search.suggest", "navigation.instant", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
