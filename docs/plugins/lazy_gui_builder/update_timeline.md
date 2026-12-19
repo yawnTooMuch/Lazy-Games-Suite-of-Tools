@@ -11,7 +11,7 @@ Release history, version numbers, and ongoing improvements for **Lazy GUI Builde
 
 | Major | Minor | Patch |
 | :--- | :--- | :--- |
-| **Additional UI framework export support** | **Planned editor & workflow enhancements**<br>• Gradient child support on stroke modifier<br>• Support community-designed editor themes<sup>Pro</sup><br>• Canvas zooming support<sup>Pro</sup><br>• Keyboard hotkeys & shortcuts<sup>Pro</sup> | **Ongoing stability & bug fixes** |
+| **Additional UI framework export support** | **Planned editor & workflow enhancements**<br>• Gradient child support on stroke modifier<br>• Support community-designed editor themes<sup>Pro</sup><br>• Canvas zooming support<sup>Pro</sup><br>• Keyboard hotkeys & shortcuts<sup>Pro</sup> | **Ongoing stability & bug fixes**<br>• Type wrapper to fix Luau type checker limits on large UI component exports |
 
 ---
 
