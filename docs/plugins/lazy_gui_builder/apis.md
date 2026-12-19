@@ -3,7 +3,7 @@
 Public Luau API reference for exported UI modules (`<ComponentName>_GUI` Active Standalone hosts and `<ComponentName>_Component` Passive widgets).
 
 !!! note "Client Replication Setup"
-    Generated modules land initially inside [ServerStorage](https://create.roblox.com/docs/reference/engine/classes/ServerStorage), which does not replicate to clients. Move [`<ComponentName>_GUI`](reference.md#active-vs-passive-exports) and [`<ComponentName>_Component`](reference.md#active-vs-passive-exports) into [`ReplicatedStorage`](https://create.roblox.com/docs/reference/engine/classes/ReplicatedStorage) (or [`StarterPlayerScripts`](https://create.roblox.com/docs/reference/engine/classes/StarterPlayerScripts)), keep [`StarterPlayerScripts/Lazy_GUI_Builder_Dependencies`](index.md#external-dependencies) intact, and require the generated UI module from a [LocalScript](https://create.roblox.com/docs/reference/engine/classes/LocalScript).
+    Generated modules land initially inside [ServerStorage](https://create.roblox.com/docs/reference/engine/classes/ServerStorage), which does not replicate to clients. Move [`<ComponentName>_GUI`](reference.md#active-vs-passive-exports) and [`<ComponentName>_Component`](reference.md#active-vs-passive-exports) into [`ReplicatedStorage`](https://create.roblox.com/docs/reference/engine/classes/ReplicatedStorage) (or [`StarterPlayerScripts`](https://create.roblox.com/docs/reference/engine/classes/StarterPlayerScripts)), keep [`StarterPlayerScripts/Lazy_GUI_Builder_Dependencies`](index.md#external-dependencies) and any generated [`<ComponentName>_ViewportAssets`](workflows.md#generated-studio-explorer-layout) folder in `ReplicatedStorage` intact, and require the generated UI module from a [LocalScript](https://create.roblox.com/docs/reference/engine/classes/LocalScript).
 
 ---
 
@@ -74,6 +74,7 @@ Typed handle tree exported by both Active (`<ComponentName>_GUI`, with `Mount`, 
 | **[:Visible](#handlevisible)** | `boolean?` \| `void` | Reads or sets the logical visibility of an element and all of its descendants without disturbing unrelated siblings. |
 | **[:Render](#handlerender)** | `E` | Dynamically mounts a Passive component inside an [element](https://create.roblox.com/docs/reference/engine/classes/GuiObject) and returns its typed handle. |
 | **[:Clear](#handleclear)** | `void` | Unmounts all matching instances of a Passive component (or all widgets if omitted) inside an element and cascades cleanup to nested child slots. |
+| **[:SetLiveSyncTarget](#setlivesynctarget)**<sup>Pro</sup> | `void` | Switches (or reverts) a [`ViewportFrame`](https://create.roblox.com/docs/reference/engine/classes/ViewportFrame) slot's live-synced 3D model target at runtime *(emitted on `ViewportFrame` handles only)*. |
 
 **Imperative Accessor Family** — read and write element and modifier properties directly on live instances (or Frame-0 buffers) without triggering UI framework re-render overhead.
 
@@ -347,6 +348,34 @@ Unmounts all matching instances (or all dynamically rendered [Passive widgets](r
 
 ---
 
+#### :SetLiveSyncTarget<sup>Pro</sup> {#setlivesynctarget}
+
+```luau
+<_GUI>.<ViewportElement>:SetLiveSyncTarget(TargetModel: Model?, BoxIndex: number?): ()
+```
+
+Dynamically replaces or clears a [`ViewportFrame`](https://create.roblox.com/docs/reference/engine/classes/ViewportFrame) slot's live-synced [Model](https://create.roblox.com/docs/reference/engine/classes/Model) at runtime *(emitted strictly on `ViewportFrame` handles)*.
+
+**Parameters:**
+
+| Name | Type | Description |
+| :--- | :--- | :--- |
+| `TargetModel` | `Model?` | Live replicated [Model](https://create.roblox.com/docs/reference/engine/classes/Model) in the game world whose pose and accessories should be mirrored, or `nil` to revert the slot back to its Studio-authored `ModelSource` entry. |
+| `BoxIndex` | `number?` | Optional. 1-based slot index inside **Source Container** to target. Defaults to `1` when omitted. |
+
+**Returns:** `void`
+
+!!! info "Target Switching, Reverting & `CameraMode` Priority"
+    - Passing a live [Model](https://create.roblox.com/docs/reference/engine/classes/Model) detaches any previous target on that slot, clones the new hierarchy with your slot's framing/scale/rotation rules, and begins mirroring every visible frame ([`:Visible(false)`](#handlevisible) pauses updates automatically).
+    - Passing `nil` reverts that slot cleanly back to its original Studio-authored [`ModelSource`](reference.md#viewportframe-3d-staging-worldmodel-cameramode) behavior (whether a static link, `LocalPlayer` follower, or original `LinkedRig`).
+    - When [`CameraMode`](reference.md#cameramode-pro-options-and-priority) is `FollowRoot` or `FollowHead`, switching targets preserves **[First-Slot Priority](reference.md#cameramode-pro-options-and-priority)** automatically across active `LiveSync` slots.
+
+!!! note "Viewport-Only & Unmounted Behavior"
+    - Excluded from non-[`ViewportFrame`](https://create.roblox.com/docs/reference/engine/classes/ViewportFrame) element types (calling it dynamically on other elements prints a Studio warning and does nothing).
+    - Calling `:SetLiveSyncTarget()` before [`Mount()`](#mount) (or after [`Unmount()`](#unmount) / [`:Clear()`](#handleclear)) logs a warning in Studio and safely does nothing in published games.
+
+---
+
 ## Imperative Property & Modifier Accessors
 
 #### .Property.<(PropertyName)>:Get {#propertyget}
@@ -394,6 +423,7 @@ Writes a new value directly to a writable [element](https://create.roblox.com/do
 !!! info "Frame-0 Buffering & Animation Safety"
     - **Frame-0 Buffering:** Writes made immediately after `Mount()` (before the first commit) are buffered atomically and applied on the initial frame.
     - **Animation Overrides & Baselines:** Supports live overrides for [`Hover*`](reference.md#animations-visualeffects-catalog-pro-only), [`Click*`](reference.md#animations-visualeffects-catalog-pro-only), [`VisibilityIn*`](reference.md#animations-visualeffects-catalog-pro-only), [`VisibilityOut*`](reference.md#animations-visualeffects-catalog-pro-only), and [`StaticLoop*`](reference.md#animations-visualeffects-catalog-pro-only) parameters without disturbing resting layout baselines during active animations.
+    - **[`ViewportFrame`](https://create.roblox.com/docs/reference/engine/classes/ViewportFrame) Camera Guard & `Cam*` Live Pickup:** Orbit settings ([`AutoFrameCamera`](reference.md#viewportframe-3d-staging-worldmodel-cameramode), [`CameraFieldOfView`](reference.md#viewportframe-3d-staging-worldmodel-cameramode), [`CameraAngles`](reference.md#viewportframe-3d-staging-worldmodel-cameramode), [`CameraOffset`](reference.md#viewportframe-3d-staging-worldmodel-cameramode)) update immediately and buffer cleanly on Frame 0, while calling `.Property.CameraDistance:Set(...)` when `AutoFrameCamera == true` logs a Studio warning and aborts (call `:Set(false)` on `AutoFrameCamera` first). For [3D camera animations](reference.md#viewport-3d-animations-pro-only)<sup>Pro</sup>, `CamStaticLoop*` retunes running loops immediately while `CamHover*` queues cleanly during an active hover and applies on leave; `CamHoverDistance` and `CamStaticLoopDistance` automatically enforce `DollyZoom+` (`< 1.0`) / `DollyZoom-` (`> 1.0`) zoom polarity.
 
 !!! note "Calling While Unmounted"
     Calling `:Set()` before `Mount()` (or after `Unmount()` / `:Clear()`) does **not** buffer or error—it logs a warning in Roblox Studio and silently does nothing in published games.

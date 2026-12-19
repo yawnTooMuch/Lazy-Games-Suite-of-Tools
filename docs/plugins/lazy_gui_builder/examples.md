@@ -242,6 +242,64 @@ Alert:Clear() -- Equivalent to OverlaySpot:Clear(AlertBadge)
 
 ---
 
+## Live `ViewportFrame` Orbit, `Cam*` Tuning & `:SetLiveSyncTarget`<sup>Pro</sup>
+
+**Element Handle & Imperative Accessor Families.** Adjusts [`ViewportFrame`](https://create.roblox.com/docs/reference/engine/classes/ViewportFrame) [orbit framing & lighting](reference.md#viewportframe-3d-staging-worldmodel-cameramode) and [3D camera animations](reference.md#viewport-3d-animations-pro-only)<sup>Pro</sup> via [`.Property:Set`](apis.md#propertyset), or swaps live replicated [`Model`](https://create.roblox.com/docs/reference/engine/classes/Model) inspect targets via [`:SetLiveSyncTarget`](apis.md#setlivesynctarget)<sup>Pro</sup>. See **[Reference — `CameraMode` & First-Slot Priority](reference.md#cameramode-pro-options-and-priority)** for multi-slot tracking behavior.
+
+**Scenario A — Unlocking `AutoFrameCamera`, Adjusting Lighting & Live-Tuning `Cam*` Presets**
+
+```luau
+--!strict
+local StarterPlayer = game:GetService("StarterPlayer")
+local InspectHUD = require(StarterPlayer.StarterPlayerScripts.UI.InspectHUD_GUI)
+
+InspectHUD.Mount(true)
+
+local PreviewProps = InspectHUD.RootFrame.ItemPreview.Property
+
+-- Always disable AutoFrameCamera before setting manual CameraDistance
+PreviewProps.AutoFrameCamera:Set(false)
+PreviewProps.CameraDistance:Set(9.5)
+PreviewProps.CameraFieldOfView:Set(45)
+PreviewProps.CameraAngles:Set(Vector3.new(-15, 145, 0))
+PreviewProps.CameraOffset:Set(Vector3.new(0, 0.5, 0))
+
+-- Update viewport lighting & tint live
+PreviewProps.Ambient:Set(Color3.fromRGB(165, 175, 195))
+PreviewProps.LightDirection:Set(Vector3.new(-1, -1, 0))
+
+-- Context-sensitive 3D Camera Animation overrides (active only when preset is exported)
+PreviewProps.CamStaticLoopDuration:Set(5.0)
+PreviewProps.CamHoverDistance:Set(0.75) -- Clamped automatically for DollyZoom+ / DollyZoom- polarity
+```
+
+**Scenario B — Switching Inspect Targets at Runtime with [`:SetLiveSyncTarget`](apis.md#setlivesynctarget)<sup>Pro</sup>**
+
+```luau
+--!strict
+local Workspace = game:GetService("Workspace")
+local StarterPlayer = game:GetService("StarterPlayer")
+local PortraitHUD = require(StarterPlayer.StarterPlayerScripts.UI.PortraitHUD_GUI)
+
+PortraitHUD.Mount(true)
+
+local PortraitViewport = PortraitHUD.RootFrame.CharacterCam
+
+-- Dynamically inspect another rigged model on Slot #1
+local BossModel = Workspace:FindFirstChild("DungeonBoss")
+
+if BossModel and BossModel:IsA("Model") then
+	PortraitViewport:SetLiveSyncTarget(BossModel, 1)
+end
+
+-- Later, revert Slot #1 back to its Studio-authored ModelSource entry (e.g., LocalPlayer)
+PortraitHUD.RootFrame.ResetButton.Signal.OnClick:Connect("Activated", function(): ()
+	PortraitViewport:SetLiveSyncTarget(nil, 1)
+end)
+```
+
+---
+
 ## `:GetElement` and `.Signal.*` Subscriptions
 
 **Element Handle & Signal Families.** Retrieves raw Roblox [Instance](https://create.roblox.com/docs/reference/engine/classes/Instance) objects for custom effects or binds typed button and text-box callbacks.

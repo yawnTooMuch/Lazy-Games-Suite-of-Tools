@@ -92,7 +92,7 @@ Step-by-step operational guide for authoring, organizing, inspecting, animating<
 ### Inspector Inputs & Sub-Editors
 
 - **Text & Tuple Fields:** Edit `string`, `number`, [UDim2](https://create.roblox.com/docs/reference/engine/datatypes/UDim2), [UDim](https://create.roblox.com/docs/reference/engine/datatypes/UDim), [Vector2](https://create.roblox.com/docs/reference/engine/datatypes/Vector2), and [Vector3](https://create.roblox.com/docs/reference/engine/datatypes/Vector3) values and press ++enter++ (or click away) to commit. Out-of-range numbers clamp cleanly; malformed syntax shows a top error toast without altering your UI.
-- **Precision Dials & Trackpads:** Scrub smoothly at 60 FPS, or click the adjacent/centered `⚙` button to tune sensitivity (persisted per place; Free includes `Position`, `Size`, and `Rotation` controls, while non-Transform property/modifier dials are Pro-only).
+- **Precision Dials & Trackpads:** Scrub smoothly at 60 FPS, or click the adjacent/centered `⚙` button to tune sensitivity (persisted per place; Free includes `Position`, `Size`, and `Rotation` controls, while non-Transform, Viewport, Source Container, and modifier dials are Pro-only).
 - **Color Picker (`360 × 224 px`):** Click any [Color3](https://create.roblox.com/docs/reference/engine/datatypes/Color3) swatch to pick Hue, Saturation/Value, RGB, or Hex. Use the **Screen Eyedropper** by dragging onto any Studio UI element for `BackgroundColor3`, or hold ++shift++ + Drag for `TextColor3` / `ImageColor3`.
 - **Gradient Editor (`360 × 308 px`):** Click any [ColorSequence](https://create.roblox.com/docs/reference/engine/datatypes/ColorSequence) swatch to manage `2 – 20` color stops (endpoint stops `0` and `1` stay pinned; integrated Color Picker + `Drag`/`Shift+Drag` Eyedropper included).
 - **Transparency Editor (`300 × 182 px`):** Click any [NumberSequence](https://create.roblox.com/docs/reference/engine/datatypes/NumberSequence) swatch to place `2 – 20` opacity keypoints (interior stop times clamp within `[Prev.Time + 0.01, Next.Time - 0.01]`).
@@ -139,7 +139,7 @@ Expand **Modifiers** at the bottom of the inspector and pick from `+ Add Modifie
 
 1. Enter a valid **Component Name** (alphanumeric + underscores, cannot start with a digit).
 2. Choose a target format *(Free exports only to `React-Luau`)*:
-    - **`Skeleton`**<sup>Pro</sup> *(Default in Pro)*: Outputs resting Roblox UI instances directly under a [ScreenGui](https://create.roblox.com/docs/reference/engine/classes/ScreenGui) (`IgnoreGuiInset = true`, `ScreenInsets = Enum.ScreenInsets.DeviceSafeInsets`) with zero scripts or framework dependencies—ready for `StarterGui`. Preserves active animation and `VisualEffect` metadata<sup>Pro</sup> as Roblox Instance Attributes (plus `NodeId` on `Custom` VisualEffect Producers) for round-trip re-import.
+    - **`Skeleton`**<sup>Pro</sup> *(Default in Pro)*: Outputs resting Roblox UI instances directly under a [ScreenGui](https://create.roblox.com/docs/reference/engine/classes/ScreenGui) (`IgnoreGuiInset = true`, `ScreenInsets = Enum.ScreenInsets.DeviceSafeInsets`) with zero scripts or framework dependencies—ready for [`StarterGui`](https://create.roblox.com/docs/reference/engine/classes/StarterGui). Any [`ViewportFrame`](https://create.roblox.com/docs/reference/engine/classes/ViewportFrame) exports with its resting 3D [`Camera`](https://create.roblox.com/docs/reference/engine/classes/Camera), optional [`WorldModel`](https://create.roblox.com/docs/reference/engine/classes/WorldModel), [`Sky`](https://create.roblox.com/docs/reference/engine/classes/Sky), and [staged models](reference.md#viewportframe-3d-staging-worldmodel-cameramode) (or fallback preview cube) already mounted inside, while dynamic animations, `VisualEffect` metadata<sup>Pro</sup>, [`LiveSync`](reference.md#cameramode-pro-options-and-priority)<sup>Pro</sup>, and 3D [`Cam*`/`Obj*`](reference.md#viewport-3d-animations-pro-only)<sup>Pro</sup> settings are preserved as Roblox Instance Attributes for [lossless re-import](#importing-designs-import-build).
     - **`React-Luau`**: Outputs both an embeddable **Passive** component (`<ComponentName>_Component`) and a standalone **Active** GUI host (`<ComponentName>_GUI`), plus shared client dependencies. Leave **Export with Framework** checked (default) unless you already have your framework of choice deployed.
 3. Click **Export**.
 
@@ -162,10 +162,14 @@ StarterPlayer/
     └── Lazy_GUI_Builder_Dependencies/        (Auto-deployed client dependencies)
         ├── Framework/
         │   └── React_Luau                    (Deployed when Export with Framework is checked)
-        ├── Runtime/                          (Pro Only)
-        │   └── AnimationRuntime              (Deployed/tree-shakin when animated exports exist)
+        ├── Runtime/
+        │   ├── AnimationRuntime              (Pro Only — deployed/tree-shaken for animated exports)
+        │   └── ViewportRuntime               (Deployed/tree-shaken when ViewportFrames are exported)
         └── PropertyValues/
             └── ValueBoundary                 (Deployed on UI framework export for runtime clamping)
+
+ReplicatedStorage/
+└── <ComponentName>_ViewportAssets/           (Created when Viewports use AssetID or migrated 3D models)
 ```
 
 !!! danger "Overwrites Existing Output"
@@ -178,7 +182,7 @@ StarterPlayer/
     Script generation and dependency deployment require Roblox Studio **Script Injection** permission.
 
 !!! note "Auto-Deployed Dependencies"
-    `ServerStorage` does not replicate to players at runtime. Move or copy generated `<ComponentName>_GUI` and `<ComponentName>_Component` modules into `ReplicatedStorage` (or `StarterPlayerScripts`), keep `StarterPlayerScripts/Lazy_GUI_Builder_Dependencies` in place, and `require()` them from a `LocalScript`. *(For `Skeleton`<sup>Pro</sup>, copy the `ScreenGui` directly into `StarterGui`.)*
+    [`ServerStorage`](https://create.roblox.com/docs/reference/engine/classes/ServerStorage) does not replicate to players at runtime. Move or copy generated [`<ComponentName>_GUI`](reference.md#active-vs-passive-exports) and [`<ComponentName>_Component`](reference.md#active-vs-passive-exports) modules into [`ReplicatedStorage`](https://create.roblox.com/docs/reference/engine/classes/ReplicatedStorage) (or [`StarterPlayerScripts`](https://create.roblox.com/docs/reference/engine/classes/StarterPlayerScripts)), keep `StarterPlayerScripts/Lazy_GUI_Builder_Dependencies` and any generated `ReplicatedStorage/<ComponentName>_ViewportAssets` folder in place, and `require()` your GUI module from a [`LocalScript`](https://create.roblox.com/docs/reference/engine/classes/LocalScript). *(For [`Skeleton`](reference.md#active-vs-passive-exports)<sup>Pro</sup>, copy the `ScreenGui` directly into [`StarterGui`](https://create.roblox.com/docs/reference/engine/classes/StarterGui).)*
 
 ---
 
@@ -189,7 +193,7 @@ StarterPlayer/
 
 1. Check the live status badge inside the dialog:
     - **From Script (Blue Badge):** Any exported `<ComponentName>_Component` or `<ComponentName>_GUI` `ModuleScript`. Performs a 100% lossless restore including properties, Modern Fonts<sup>Pro</sup>, all 15 modifiers, animations<sup>Pro</sup>, VisualEffects<sup>Pro</sup>, and `Custom` links<sup>Pro</sup>.
-    - **From Studio Instance (Green Badge):** Any native `GuiObject`, `ScreenGui`, or `Folder` containing supported UI elements (including `Skeleton` exports<sup>Pro</sup>). Restores all `10` element classes, `15` modifiers (including nested shadow gradients), active animation and `VisualEffect*` Attributes<sup>Pro</sup>, and Producer `NodeId` links<sup>Pro</sup> while skipping unsupported children, disambiguating duplicate sibling names (`_2`, `_3`), and normalizing deprecated enums.
+    - **From Studio Instance (Green Badge):** Any native `GuiObject`, `ScreenGui`, or `Folder` containing supported UI elements (including `Skeleton` exports<sup>Pro</sup>). Restores all `10` element classes, `15` modifiers (including nested shadow gradients), active animation and `VisualEffect*` Attributes<sup>Pro</sup>, and Producer `NodeId` links<sup>Pro</sup> while skipping unsupported children, disambiguating duplicate sibling names (`_2`, `_3`), and normalizing deprecated enums. When importing a [`ViewportFrame`](https://create.roblox.com/docs/reference/engine/classes/ViewportFrame) (either a `Skeleton` export or a hand-built Studio instance), the importer also automatically extracts child [`WorldModel`](https://create.roblox.com/docs/reference/engine/classes/WorldModel) settings, custom [`Sky`](https://create.roblox.com/docs/reference/engine/classes/Sky) reflections, and [`CurrentCamera`](https://create.roblox.com/docs/reference/engine/classes/ViewportFrame#CurrentCamera) framing ([`CameraFieldOfView`, `CameraDistance`, `CameraAngles`, `CameraOffset`](reference.md#viewportframe-3d-staging-worldmodel-cameramode)), reuses existing replicated [`ModelSource`](reference.md#viewportframe-3d-staging-worldmodel-cameramode) links without duplication, or migrates raw embedded 3D [`Model`](https://create.roblox.com/docs/reference/engine/classes/Model) / [`BasePart`](https://create.roblox.com/docs/reference/engine/classes/BasePart) children into [`ReplicatedStorage`](https://create.roblox.com/docs/reference/engine/classes/ReplicatedStorage)`/<Root>_ViewportAssets` while leaving your source instance untouched.
     - **Invalid Selection (Orange / Red Badge):** Empty or unsupported selection; **Import** stays disabled.
 2. Pick an **Import Mode**:
     - **`Append`** *(Default)*: Adds the imported tree as a new root node/element alongside your existing canvas, regenerating IDs on collision.
@@ -199,3 +203,38 @@ StarterPlayer/
 
 !!! danger "Overwrites Existing Output"
     **`Replace Selected`** destroys the selected subtree on the canvas and detaches external consumers if a replaced Custom VisualEffect Producer<sup>Pro</sup> is removed or switched off `"Custom"`. **`Replace All`** wipes the entire current canvas workspace (both record an Undo snapshot).
+
+---
+
+## Configuring `ViewportFrame`s (`ModelSource`, `WorldModel` & `CameraMode`<sup>Pro</sup>) {#configuring-viewportframes}
+
+**Where to find it:** **Properties Editor** → **Viewport**  
+**Required Selection:** Any [ViewportFrame](https://create.roblox.com/docs/reference/engine/classes/ViewportFrame) in the **UI Tree**.
+
+1. Click **Open Source Container** (`ModelSource`) to stage one or more 3D models:
+   	- **Explorer Link (`Link`):** Select a 3D [Model](https://create.roblox.com/docs/reference/engine/classes/Model) or [BasePart](https://create.roblox.com/docs/reference/engine/classes/BasePart) in Studio Explorer (inside replicated containers such as `Workspace` or `ReplicatedStorage`) and click **Link**. Click `X` to unlink.
+   	- **Asset ID (`AssetID`):** Paste a numeric ID or `rbxassetid://...` (auto-disabled while an Explorer `Link` is active). Verified assets materialize automatically into a mirrored `<Root>_ViewportAssets` folder in `ReplicatedStorage`.
+   	- Adjust per-slot **Origin** (`Center` / `KeepWorld`), **Scale** (`0.01–100`), **Offset**, and **Rotation** (`X`, `Y`, `Z`, `-360°..360°`), using the text boxes or the inline settings-first **`[⚙] [Dial]`**<sup>Pro</sup> scrubbers directly beneath each control.
+2. Frame the shot using `AutoFrameCamera`, `CameraFieldOfView`, `CameraDistance` *(when `AutoFrameCamera` is unchecked)*, `CameraAngles` *(`-360°..360°` per axis; set Y to `180` to face the front of a default `-Z` character rig)*, `CameraOffset`, `LightDirection` *(`-1..1` per axis)*, and `SkyReflections` (`None`, `StudioDefault`, `CloneGameSky`, or `Custom` 6-face textures)—all numeric/3D orbit and lighting controls expose precision dials<sup>Pro</sup> in Pro.
+3. Add optional **3D Camera & Object Animations**<sup>Pro</sup> *(independent from the element's 2D `Animation` channel)*:
+   	- **Camera Animations (**Properties Editor** → **Viewport**):** Select **`CamMouseHover`** and **`CamStaticLoop`** presets (`OrbitY+`, `OrbitY-`, `DollyZoom+`, `DollyZoom-`, `CameraTilt+`, `CameraTilt-`, `CameraDrift`) and adjust the active `Duration`, `Angle`, and `ZoomFactor` fields (or scrub their precision dials). Hold **`▶️`** to preview hover motion, or click **`⏸️` / `▶️`** to pause and resume the Studio loop preview cleanly.
+   	- **Per-Slot Object Animations (**Source Container** Modal):** Underneath the divider below each slot's `Rotation` row, assign independent **`ObjHover`** and **`ObjLoop`** presets (`SpinY+`, `SpinY-`, `SpinX+`, `SpinX-`, `SpinZ+`, `SpinZ-`, `Levitate`, `HoverFloat`, `Wobble3D+`, `Wobble3D-`, `Pulse3D+`, `Pulse3D-`, `Showcase`) and fine-tune the compact `Dur` / `Ang` / `Off` / `Scl` inputs or their inline `[⚙] [Dial]` scrubbers *(hover any chip for its full label)*. Pausing `ObjLoop` in Studio smoothly pulls the model back to its resting pose, while exported runtime builds always play active loops.
+4. To enable rigged animations or live character mirroring, check **`UseWorldModel`**:
+   	- Inside **Source Container**, rigged slots reveal **`RigAnim`**<sup>Pro</sup> (accepts verified Animation Asset IDs to loop directly in Edit Mode) and—on Explorer-linked rigs—**`LiveSync`**<sup>Pro</sup>:
+     	- **`LinkedRig`:** Mirrors the Explorer-linked world rig's pose, movement, and equipment changes directly.
+     	- **`LocalPlayer`:** Uses the linked Explorer rig only as an Edit-Mode placeholder/fallback—once the local player's character spawns, the slot clones and mirrors `LocalPlayer.Character` directly rather than driving a different monster or NPC rig with player movement.
+     	- While **`LiveSync`** or a verified **`RigAnim`** ID is active on a slot, **`ObjHover` / `ObjLoop`** automatically lock so world mirroring or skeletal animation takes full priority *(invalid `RigAnim` inputs are rejected without altering your current lock state)*. **`CamMouseHover` / `CamStaticLoop`** stay active alongside both.
+   	- Inside **Properties Editor**, `UseWorkspaceCollisionGroups` and **`CameraMode`**<sup>Pro</sup> appear automatically (`Default`, `LockFacing`, `FollowRoot`, `FollowHead`).
+
+!!! warning "Validation Rule"
+    - **Server-only paths blocked:** Objects inside `ServerStorage` or `ServerScriptService` cannot be linked because clients cannot replicate them.
+    - **Unique sibling names required:** Every linked object and all of its parent ancestors must have unique names among their direct siblings (`"Duplicate Sibling Name In Explorer Path"`). Rename matching siblings uniquely before linking.
+
+!!! info "First-Slot Priority & Performance Choices"
+    - Every `ViewportFrame` uses **one shared camera**, so `CameraMode`<sup>Pro</sup> is configured once per viewport rather than per slot. When `FollowRoot` or `FollowHead` is chosen with multiple slots, it targets the **first active `LiveSync` slot** (or Slot `#1` if none use `LiveSync`).
+    - Keep `UseWorldModel` unchecked (**Lightest**) for static item icons and large grids; enable `LiveSync` + `FollowRoot` / `FollowHead` (**Heaviest**) only for focal HUD portraits or dialogue boxes. See [`ViewportFrame` Performance Tiers](reference.md#viewportframe-performance-tiers).
+
+!!! info "Runtime Replication Wait, Missing Slots & Fallback Behavior"
+    - Exported `React-Luau` [`ViewportFrame`](https://create.roblox.com/docs/reference/engine/classes/ViewportFrame)s resolve replicated Explorer and `AssetID` targets asynchronously (non-blocking at [`Mount()`](apis.md#mount) / [`:Render()`](apis.md#handlerender)) across a **shared 20-second replication wait budget**, canceling cleanly if [`Unmount()`](apis.md#unmount) or [`:Clear()`](apis.md#handleclear) runs early.
+    - If a single staged slot cannot be resolved in time while other slots succeed, that missing slot omits cleanly without erroring; if a viewport has **no** staged or resolved models at all, it displays a neutral white fallback preview cube.
+    - Deleting a replicated static source [Model](https://create.roblox.com/docs/reference/engine/classes/Model) after a viewport has already cloned it leaves the displayed subject intact; for active [`LiveSync`](reference.md#cameramode-pro-options-and-priority)<sup>Pro</sup> targets, removing or unparenting the live source stops mirroring cleanly until another target is assigned via [`:SetLiveSyncTarget`](apis.md#setlivesynctarget).

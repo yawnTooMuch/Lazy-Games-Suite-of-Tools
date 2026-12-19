@@ -250,5 +250,66 @@ end)
 
 ---
 
+## 9. Match `ViewportFrame` & `CameraMode`<sup>Pro</sup> Weight to Your Slot Count
+
+A static sword icon and a live-animated character portrait look like the same ViewportFrame on the surface, but they carry very different per-frame budgets—especially across `20–50+` inventory slots or party grids.
+
+### The Problem
+
+Leaving `UseWorldModel = true`, `LiveSync = true`, or `CameraMode = "FollowHead"` active on dozens of static shop/inventory tiles—or putting a static pedestal in Slot `#1` while expecting `FollowHead` to work without checking slot priority.
+
+**Why this is wrong:** Enabling `UseWorldModel` allocates a separate spatial/joint simulation container per viewport, and `LiveSync` paired with `FollowRoot` / `FollowHead` updates every paired part, bone, and camera transform on every visible frame. Meanwhile, static items (`UseWorldModel = false`) never move and need zero per-frame work.
+
+### The Solution
+
+- **Use the Lightest Setup That Fits:** Keep `UseWorldModel = false` (**Lightest** when static, **Light** with `Cam*` / `Obj*` turntables — zero `WorldModel` simulation cost) for static item thumbnails, rotating weapons, and shop grids—adjust `CameraAngles`, `CameraOffset`, and slot `Rotation` statically or with `ObjLoop` turntables instead.
+- **Pick the Right `CameraMode`<sup>Pro</sup> Tier (`UseWorldModel = true`):**
+  - Use **`LockFacing`** *(Heavy — same cost as `Default`)* for party portraits and paperdolls so rotated `SpawnLocation`s or world turns never show the character's back while keeping lighting and multi-slot backgrounds steady.
+  - Use **`FollowRoot`** / **`FollowHead`** *(Heaviest when paired with `LiveSync` or `RigAnim`)* selectively for primary HUD avatars, dialogue reactions, or vlogger-style helmet cams.
+- **Respect First-Slot Priority:** Put your `LiveSync` hero in Slot `#1` (or rely on `FollowRoot`/`FollowHead` automatically preferring the first active `LiveSync` slot over static props), and hide inactive menus with `.Visible(false)` so continuous viewport loops pause automatically.
+
+**Why this works:** Heavy per-frame tracking runs strictly on the few focal portraits that actually move or spawn dynamically, while high-count grids stay essentially free.
+
+---
+
+## 10. Use Per-Child Presets or `CanvasGroup` for Non-Visibility Opacity Animations<sup>Pro</sup>
+
+Only `VisibilityIn` and `VisibilityOut` cascade automatically down to `"None"` descendants. `ButtonClick`, `MouseHover`, `StaticLoop`, and `VisualEffects` execute **strictly per-element** (targeting only that element and its direct `UIStroke` / `UIShadow` modifiers).
+
+### The Problem
+
+Applying an opacity or color preset such as `StaticLoop = "FadeBreath"` or `MouseHover = "Glow"` onto a regular `Frame` card that contains child `TextLabel`s and `ImageLabel`s, expecting the whole card's text and icons to fade or glow together.
+
+**Why this doesn't cascade:** Roblox does not inherit `BackgroundTransparency` or `BackgroundColor3` into child elements, and non-visibility animations intentionally isolate styles per element so hovering or looping a parent button/panel doesn't unexpectedly hijack nested children.
+
+### The Solution
+
+- **Fade an Entire Group Together:** Place `StaticLoop` opacity presets (`FadeBreath`, `Blink`, `ShimmerBreath`, `CandleFlicker`) on a `CanvasGroup` parent so Roblox's `GroupTransparency` channel fades the container and all of its children as one surface.
+- **Animate Individual Children:** On a regular `Frame` or button container, assign `MouseHover`, `ButtonClick`, or `StaticLoop` directly on each child `TextLabel` / `ImageLabel` that should react independently, or reserve subtree cascading for `VisibilityIn` and `VisibilityOut`.
+
+**Why this works:** You get predictable per-element control for hover/click/ambient loops without unintended cascade collisions, while still getting whole-subtree fading whenever you choose `CanvasGroup` or visibility transitions.
+
+---
+
+## 11. Wrap `ScrollingFrame` in a `CanvasGroup` When Driving `Rotation`<sup>Pro</sup>
+
+Animation presets that animate `Rotation` (such as `Pendulum+`/`Pendulum-`, `Wobble+`/`Wobble-`, `Spin+`/`Spin-`, `Tilt+`/`Tilt-`, `Swirl+`/`Swirl-`, and `Roll*` compounds) work cleanly on standard UI containers, except when an ancestor container rotates a descendant `ScrollingFrame`.
+
+### The Problem
+
+Applying a rotation-driving animation (for example `StaticLoop = "Pendulum+"` or `VisibilityIn = "Wobble+"`) to a card or window that contains a `ScrollingFrame`. While rotated, list items inside the `ScrollingFrame` spill past the scroll frame's bottom or side edges instead of staying clipped.
+
+**Why this happens (Roblox Engine Limitation):** Standard [`GuiObject.ClipsDescendants`](https://create.roblox.com/docs/reference/engine/classes/GuiObject#ClipsDescendants) (including `ScrollingFrame`'s built-in scroll clipping) relies on screen-space axis-aligned clipping bounds. Even with Roblox's `ClipsDescendantsSupportsRotation` support for rotated *child* elements inside an unrotated container, **`ClipsDescendants` fails whenever the clipping container (`ScrollingFrame`) itself has a non-zero rotation in screen space**. Rotating an outer panel tilts every descendant `ScrollingFrame` along with it, disabling axis-aligned scroll clipping until rotation returns to `0`.
+
+### The Solution
+
+- **Wrap the `ScrollingFrame` in a `CanvasGroup`:** Place a [`CanvasGroup`](https://create.roblox.com/docs/reference/engine/classes/CanvasGroup) matching the scroll region's exact `Position` and `Size` around the `ScrollingFrame` (with `ScrollingFrame.Size = UDim2.fromScale(1, 1)` inside it), or convert the outer rotating panel into a `CanvasGroup`. A `CanvasGroup` renders descendants to an offscreen texture layer and clips them tightly to its rotated boundary.
+- **Mind `CanvasGroup` Trade-offs:** Ensure the ancestor `ScreenGui` keeps `ZIndexBehavior = Enum.ZIndexBehavior.Sibling` (enforced by exported builds). Because `CanvasGroup` allocates an offscreen texture, use it selectively—it carries extra memory cost, can downscale slightly on low-memory devices, and [`ViewportFrame`](https://create.roblox.com/docs/reference/engine/classes/ViewportFrame) children nested inside a `CanvasGroup` may show rendering quirks.
+- **Alternative — Keep `ScrollingFrame` Ancestors Unrotated (`0°`):** Leave containers holding a `ScrollingFrame` at `Rotation = 0` (using non-rotating presets like `Breathe+`/`Breathe-`, `BobUp`, `FloatLissajous`, `Slide*`, or `Fade` instead) and apply `Pendulum` / `Wobble` / `Spin` only to leaf icons, badges, or non-scrolling cards.
+
+**Why this works:** Offscreen `CanvasGroup` rasterization decouples inner layout clipping from outer screen rotation, while keeping non-`CanvasGroup` panels free of rotation preserves hardware scissor clipping at zero texture memory cost.
+
+---
+
 !!! success "Pro Tip"
     Want an **un-animated** Active `_GUI` host to automatically wait for a rendered Passive widget's `VisibilityOut` animation when calling `_GUI.Visible(false)`—without writing manual timing scripts? Give an element in the host (such as the root element) a lightweight `MouseHover` or minimum-duration (`0.05s`) `VisibilityIn` animation. This ensures `_GUI.Visible(false)` properly plays the exit animation on the rendered widget and waits until it finishes before hiding the host.
